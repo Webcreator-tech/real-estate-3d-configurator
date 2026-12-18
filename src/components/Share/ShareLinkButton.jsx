@@ -35,6 +35,7 @@ export default function ShareLinkButton() {
   const {
     wallColors,
     wallFinish,
+    floorFinish,
     furniture,
     ceilingVisible,
     lightingPreset,
@@ -50,6 +51,7 @@ export default function ShareLinkButton() {
     url.searchParams.set("config", encodeCustomizationConfig({
       wallColors,
       wallFinish,
+      floorFinish,
       furniture,
       ceilingVisible,
       lightingPreset,

@@ -107,8 +107,22 @@ export const FURNITURE_CATALOG = [
   },
 ];
 
+export const FLOOR_FINISHES = [
+  { id: "default", name: "Original / Default", swatch: "#ddd8cd" },
+  { id: "italian-marble", name: "Italian White Marble", swatch: "linear-gradient(135deg, #f7f6f2 43%, #aaaeb1 45%, #f7f6f2 48%)" },
+  { id: "emperador-marble", name: "Emperador Dark Marble", swatch: "linear-gradient(135deg, #4e392f 42%, #c4a16c 45%, #4e392f 48%)" },
+  { id: "calacatta-gold", name: "Calacatta Gold", swatch: "linear-gradient(135deg, #fffefa 38%, #92999d 41%, #d0b77e 43%, #fffefa 47%)" },
+  { id: "vitrified-gloss", name: "Glossy Vitrified Tile", swatch: "linear-gradient(90deg, transparent 49%, #a9a39b 50%, transparent 51%), linear-gradient(0deg, #eee8dd 49%, #b7b0a7 50%, #eee8dd 51%)" },
+  { id: "matte-porcelain", name: "Matte Porcelain / Stone", swatch: "linear-gradient(90deg, transparent 49%, #a4a099 50%, transparent 51%), linear-gradient(0deg, #b9b6af 49%, #8d8b85 50%, #b9b6af 51%)" },
+  { id: "warm-oak", name: "Warm Oak Hardwood", swatch: "repeating-linear-gradient(90deg, #bc8952 0 8px, #d0a26c 8px 16px, #a87543 16px 17px)" },
+  { id: "walnut-herringbone", name: "Dark Walnut Herringbone", swatch: "repeating-conic-gradient(#4d3328 0% 25%, #684638 0% 50%) 0 / 14px 14px" },
+  { id: "terrazzo", name: "Modern Terrazzo", swatch: "radial-gradient(circle at 20% 28%, #928a7f 0 2px, transparent 2.5px), radial-gradient(circle at 68% 70%, #b1a184 0 2px, transparent 2.5px), #e8e4dc" },
+  { id: "microcement", name: "Polished Microcement", swatch: "linear-gradient(140deg, #aaa9a5, #c4c2bd 48%, #9e9d99)" },
+];
+
 const SHARE_CONFIG_VERSION = 1;
 const WALL_FINISHES = new Set(["matte", "satin", "gloss"]);
+const FLOOR_FINISH_IDS = new Set(FLOOR_FINISHES.map(({ id }) => id));
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 function boundedNumber(value, min, max, fallback) {
@@ -196,6 +210,7 @@ function sanitizeShareConfig(value) {
   return {
     wallColors: sanitizeWallColors(value.wallColors),
     wallFinish: WALL_FINISHES.has(value.wallFinish) ? value.wallFinish : "matte",
+    floorFinish: FLOOR_FINISH_IDS.has(value.floorFinish) ? value.floorFinish : "default",
     furniture: sanitizeFurniture(value.furniture),
     ceilingVisible: typeof value.ceilingVisible === "boolean" ? value.ceilingVisible : true,
     lightingPreset,
@@ -216,6 +231,7 @@ export function encodeCustomizationConfig(config) {
     version: SHARE_CONFIG_VERSION,
     wallColors: config.wallColors,
     wallFinish: config.wallFinish,
+    floorFinish: config.floorFinish || "default",
     furniture: config.furniture,
     ceilingVisible: config.ceilingVisible,
     lightingPreset: config.lightingPreset,
@@ -277,6 +293,7 @@ export function CustomizationProvider({ children, initialMode = "walkthrough" })
 
   // Wall finish: 'matte' | 'satin' | 'gloss'
   const [wallFinish, setWallFinish] = useState(() => sharedConfig?.wallFinish || "matte");
+  const [floorFinish, setFloorFinish] = useState(() => sharedConfig?.floorFinish || "default");
 
   // Lighting state
   const [lightingPreset, setLightingPreset] = useState(() => sharedConfig?.lightingPreset || "afternoon");
@@ -414,6 +431,7 @@ export function CustomizationProvider({ children, initialMode = "walkthrough" })
     setWallColors({});
     setSelectedWall(null);
     setWallFinish("matte");
+    setFloorFinish("default");
     setFurniture([]);
     setSelectedFurnitureId(null);
     setLightingPreset("afternoon");
@@ -465,6 +483,8 @@ export function CustomizationProvider({ children, initialMode = "walkthrough" })
     applyColorToAllWalls,
     wallFinish,
     setWallFinish,
+    floorFinish,
+    setFloorFinish,
 
     // Furniture
     furniture,

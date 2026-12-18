@@ -8,6 +8,7 @@ import { MobileTouchControls } from "../components/Walkthrough/MobileWalkthrough
 import CustomizationToolbar from "../components/Customization/CustomizationToolbar";
 import WallPanel from "../components/Customization/WallPanel";
 import FurniturePanel from "../components/Customization/FurniturePanel";
+import FlooringPanel from "../components/Customization/FlooringPanel";
 import LightingPanel from "../components/Lighting/LightingPanel";
 import ResetCustomization from "../components/Customization/ResetCustomization";
 import "./MobileApp.css";
@@ -59,6 +60,9 @@ export default function MobileApp() {
       )}
       {activePanel === "furniture" && (
         <FurniturePanel onClose={() => setActivePanel(null)} />
+      )}
+      {activePanel === "flooring" && (
+        <FlooringPanel onClose={() => setActivePanel(null)} />
       )}
       {activePanel === "lighting" && (
         <LightingPanel isDesktop={false} onClose={() => setActivePanel(null)} />

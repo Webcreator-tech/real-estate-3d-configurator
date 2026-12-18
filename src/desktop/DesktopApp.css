@@ -145,6 +145,59 @@
   color: #38bdf8;
 }
 
+.room-bookmark-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 116px;
+  transform: translateX(-50%);
+  z-index: 29;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: calc(100% - 24px);
+  box-sizing: border-box;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24);
+}
+
+.room-bookmark-title {
+  padding: 0 5px;
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.room-bookmark-bar button {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.room-bookmark-bar button:hover,
+.room-bookmark-bar button:focus-visible {
+  outline: none;
+  background: rgba(56, 189, 248, 0.16);
+  color: #f8fafc;
+}
+
 /* --------------------------------------------------------------------------
    Desktop Bottom Floating Toolbar
    -------------------------------------------------------------------------- */
@@ -154,11 +207,12 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;
-  width: auto;
+  width: max-content;
   min-width: 520px;
 }
 
 .desktop-app-root .toolbar-container {
+  width: max-content;
   padding: 8px 14px;
   gap: 8px;
   border-radius: 24px;
@@ -199,6 +253,14 @@
 .desktop-app-root .color-palette-grid {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+}
+
+.desktop-app-root .flooring-panel .color-palette-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.desktop-app-root .flooring-panel .color-palette-scroll {
+  max-height: 320px;
 }
 
 .desktop-app-root .furniture-catalog-grid {
@@ -260,4 +322,103 @@
   background: #38bdf8;
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
   cursor: pointer;
+}
+
+/* Keep the desktop controls usable when browser zoom narrows the CSS viewport. */
+@media (max-width: 900px) {
+  .desktop-header {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .desktop-brand-group {
+    align-self: flex-start;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    gap: 8px;
+  }
+
+  .desktop-brand-title {
+    font-size: 13px;
+  }
+
+  .desktop-brand-subtitle {
+    font-size: 10px;
+  }
+
+  .desktop-mode-switcher {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+  }
+
+  .mode-pill-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: 6px 7px;
+    font-size: 10px;
+  }
+
+  .desktop-controls-banner {
+    top: 116px;
+    max-width: calc(100% - 24px);
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 16px;
+    font-size: 10px;
+  }
+
+  .room-bookmark-bar {
+    bottom: 100px;
+    gap: 2px;
+    padding: 5px 6px;
+  }
+
+  .room-bookmark-title {
+    padding: 0 3px;
+    font-size: 9px;
+  }
+
+  .room-bookmark-bar button {
+    padding: 6px 5px;
+    font-size: 9px;
+  }
+
+  .desktop-app-root .customization-toolbar {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    width: auto;
+    min-width: 0;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .desktop-app-root .toolbar-container {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+    gap: 0;
+    padding: 6px 4px;
+  }
+
+  .desktop-app-root .toolbar-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 2px;
+  }
+
+  .desktop-app-root .toolbar-label {
+    font-size: 10px;
+  }
 }

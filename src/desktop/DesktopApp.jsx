@@ -7,8 +7,10 @@ import DesktopCamera from "../components/Camera/DesktopCamera";
 import CustomizationToolbar from "../components/Customization/CustomizationToolbar";
 import WallPanel from "../components/Customization/WallPanel";
 import FurniturePanel from "../components/Customization/FurniturePanel";
+import FlooringPanel from "../components/Customization/FlooringPanel";
 import LightingPanel from "../components/Lighting/LightingPanel";
 import ResetCustomization from "../components/Customization/ResetCustomization";
+import RoomBookmarkBar from "../components/Camera/RoomBookmarkBar";
 import "./DesktopApp.css";
 
 export default function DesktopApp() {
@@ -73,12 +75,17 @@ export default function DesktopApp() {
         </div>
       )}
 
+      {mode === "orbit" && !activePanel && <RoomBookmarkBar />}
+
       {/* Customization Floating Panels */}
       {activePanel === "walls" && (
         <WallPanel onClose={() => setActivePanel(null)} />
       )}
       {activePanel === "furniture" && (
         <FurniturePanel onClose={() => setActivePanel(null)} />
+      )}
+      {activePanel === "flooring" && (
+        <FlooringPanel onClose={() => setActivePanel(null)} />
       )}
       {activePanel === "lighting" && (
         <LightingPanel isDesktop={true} onClose={() => setActivePanel(null)} />

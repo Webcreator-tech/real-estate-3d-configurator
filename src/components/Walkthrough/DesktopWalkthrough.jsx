@@ -59,6 +59,34 @@ export default function DesktopWalkthrough() {
     }
   }, [activePanel, resetModalOpen, gl]);
 
+  // Keep browser pinch zoom from taking over gestures started on the 3D view.
+  // Ordinary wheel input and all gestures on the surrounding UI remain native.
+  useEffect(() => {
+    if (mode !== "walkthrough") return undefined;
+
+    const canvas = gl.domElement;
+    const originalTouchAction = canvas.style.touchAction;
+    canvas.style.touchAction = "none";
+
+    const preventCanvasPinchZoom = (event) => {
+      if (event.cancelable) event.preventDefault();
+    };
+    const preventCtrlWheelZoom = (event) => {
+      if (event.ctrlKey && event.cancelable) event.preventDefault();
+    };
+
+    canvas.addEventListener("wheel", preventCtrlWheelZoom, { passive: false });
+    canvas.addEventListener("gesturestart", preventCanvasPinchZoom, { passive: false });
+    canvas.addEventListener("gesturechange", preventCanvasPinchZoom, { passive: false });
+
+    return () => {
+      canvas.style.touchAction = originalTouchAction;
+      canvas.removeEventListener("wheel", preventCtrlWheelZoom);
+      canvas.removeEventListener("gesturestart", preventCanvasPinchZoom);
+      canvas.removeEventListener("gesturechange", preventCanvasPinchZoom);
+    };
+  }, [gl, mode]);
+
 
 
   // Pointer lock & mouse event listeners

@@ -238,6 +238,25 @@
   letter-spacing: 0.2px;
 }
 
+@media (max-width: 520px) {
+  .toolbar-container {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .toolbar-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 2px;
+  }
+
+  .toolbar-label {
+    font-size: 8px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+
 .toolbar-badge {
   position: absolute;
   top: 2px;
@@ -417,6 +436,19 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
+}
+
+.flooring-panel .color-palette-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.flooring-panel .color-swatch-btn {
+  min-width: 0;
+}
+
+.flooring-panel .color-swatch-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .color-swatch-btn {

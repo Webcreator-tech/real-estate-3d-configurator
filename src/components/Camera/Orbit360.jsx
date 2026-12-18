@@ -5,8 +5,8 @@ import { OrbitControls } from "@react-three/drei";
 /**
  * Orbit360 Component
  * 360° automated orbit mode around the house center.
- * Auto-rotation stops permanently upon any user touch or drag interaction.
- * User stays in 360° mode until explicitly switching back to walkthrough.
+ * Auto-rotation runs until interaction, then hands the current camera pose
+ * to Orbit Overview so the user's view does not jump.
  */
 export default function Orbit360({ onInteraction }) {
   const controlsRef = useRef(null);
@@ -24,11 +24,16 @@ export default function Orbit360({ onInteraction }) {
   }, [camera]);
 
   const handleStart = () => {
-    // User interacted (touch / mouse drag / pinch) -> stop auto-rotation
+    // The first interaction stops rotation and preserves the view at the
+    // moment input began while handing control back to Orbit Overview.
     if (autoRotate) {
       setAutoRotate(false);
       if (onInteraction) {
-        onInteraction();
+        onInteraction({
+          position: camera.position.toArray(),
+          target: controlsRef.current?.target.toArray() || [0, 1.6, 0],
+          fov: camera.fov,
+        });
       }
     }
   };

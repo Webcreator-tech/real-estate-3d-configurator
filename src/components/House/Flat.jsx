@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { useCustomization } from "../../state/customization";
+import { getFloorMaterialTextures } from "./floorMaterials";
 import { TAP_THRESHOLD } from "../Walkthrough/mobileInput";
 import { clickArbiter } from "../../utils/clickArbiter";
 
@@ -475,11 +476,13 @@ export default function Flat() {
     selectedWall,
     selectWall,
     wallFinish,
+    floorFinish,
     furniture,
     selectedFurnitureId,
     selectFurniture,
     ceilingVisible,
   } = useCustomization();
+  const pendingMaterialDisposal = useRef(null);
 
   // Clone scene once to avoid mutating cached GLTF.
   const { clonedScene, originalMaterials } = useMemo(() => {
@@ -490,7 +493,10 @@ export default function Flat() {
       if (!child.isMesh) return;
 
       child.castShadow = true;
-      child.receiveShadow = true;
+      // The interior slab's thin GLB geometry causes shadow-map streaking
+      // across the finish. Keep it a shadow caster, but don't project shadows
+      // onto its own surface.
+      child.receiveShadow = child.name !== "Floor_Main";
 
       if (child.material) {
         origMap.set(
@@ -522,24 +528,34 @@ export default function Flat() {
   // Safely dispose cloned materials when clonedScene is discarded or component unmounts.
   // Never disposes shared GLTF assets cached by useGLTF / Drei.
   useEffect(() => {
+    if (pendingMaterialDisposal.current !== null) {
+      clearTimeout(pendingMaterialDisposal.current);
+      pendingMaterialDisposal.current = null;
+    }
+
     return () => {
-      clonedScene.traverse((child) => {
-        if (child.isMesh && child.material) {
-          if (Array.isArray(child.material)) {
-            child.material.forEach((m) => m.dispose());
-          } else {
-            child.material.dispose();
+      // StrictMode replays effect cleanup/setup once on mount. Defer disposal
+      // so that replay can cancel it before the still-mounted scene is reused.
+      pendingMaterialDisposal.current = setTimeout(() => {
+        clonedScene.traverse((child) => {
+          if (child.isMesh && child.material) {
+            if (Array.isArray(child.material)) {
+              child.material.forEach((material) => material.dispose());
+            } else {
+              child.material.dispose();
+            }
           }
-        }
-      });
-      originalMaterials.forEach((mat) => {
-        if (Array.isArray(mat)) {
-          mat.forEach((m) => m.dispose());
-        } else {
-          mat.dispose();
-        }
-      });
-      originalMaterials.clear();
+        });
+        originalMaterials.forEach((material) => {
+          if (Array.isArray(material)) {
+            material.forEach((entry) => entry.dispose());
+          } else {
+            material.dispose();
+          }
+        });
+        originalMaterials.clear();
+        pendingMaterialDisposal.current = null;
+      }, 0);
     };
   }, [clonedScene, originalMaterials]);
 
@@ -617,6 +633,37 @@ export default function Flat() {
     selectedWall,
     wallFinish,
   ]);
+
+  // Apply procedural flooring only to the interior Floor_Main mesh.
+  useEffect(() => {
+    const floorMesh = clonedScene.getObjectByName("Floor_Main");
+    const originalMaterial = originalMaterials.get("Floor_Main");
+    if (!floorMesh?.isMesh || !originalMaterial || !floorMesh.material) return;
+
+    const selectedMaterial = originalMaterial.clone();
+    const maps = floorFinish === "default" ? null : getFloorMaterialTextures(floorFinish);
+
+    if (maps) {
+      selectedMaterial.map = maps.color;
+      selectedMaterial.roughnessMap = maps.roughness;
+      selectedMaterial.bumpMap = maps.bump;
+      selectedMaterial.color.set("#ffffff");
+      selectedMaterial.roughness = 1;
+      selectedMaterial.metalness = 0;
+      // Keep the procedural relief subtle so it reads as a floor finish
+      // instead of producing long, distorted highlight streaks at close range.
+      selectedMaterial.bumpScale = maps.bumpScale * 0.12;
+    }
+
+    selectedMaterial.roughness = Math.max(selectedMaterial.roughness ?? 0, 0.85);
+    selectedMaterial.metalness = 0;
+    selectedMaterial.envMapIntensity = 0.08;
+
+    const previousMaterial = floorMesh.material;
+    floorMesh.material = selectedMaterial;
+    if (Array.isArray(previousMaterial)) previousMaterial.forEach((material) => material.dispose());
+    else previousMaterial.dispose();
+  }, [floorFinish, clonedScene, originalMaterials]);
 
   // Separate wall selection outline indicator (EdgesGeometry + LineSegments)
   // Keeps wall paint completely unaltered while clearly indicating selection.

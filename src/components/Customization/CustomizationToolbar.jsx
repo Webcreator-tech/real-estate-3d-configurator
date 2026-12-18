@@ -105,6 +105,30 @@ export default function CustomizationToolbar() {
           )}
         </button>
 
+        {/* Interior Flooring */}
+        <button
+          className={`toolbar-btn flooring-toolbar-btn ${
+            activePanel === "flooring" ? "active" : ""
+          }`}
+          onClick={() => togglePanel("flooring")}
+          title="Choose Premium Flooring"
+        >
+          <span className="toolbar-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M3 4h18v16H3z" />
+              <path d="M3 10h18M9 4v6m6 0v10M9 10v10" />
+            </svg>
+          </span>
+          <span className="toolbar-label">Flooring</span>
+        </button>
+
         {/* 3. Lighting */}
         <button
           className={`toolbar-btn ${
