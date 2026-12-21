@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useCustomization } from "../state/customization";
 import Flat from "../components/House/Flat";
@@ -11,10 +11,19 @@ import FlooringPanel from "../components/Customization/FlooringPanel";
 import LightingPanel from "../components/Lighting/LightingPanel";
 import ResetCustomization from "../components/Customization/ResetCustomization";
 import RoomBookmarkBar from "../components/Camera/RoomBookmarkBar";
+import DesktopIntroTour from "./DesktopIntroTour";
 import "./DesktopApp.css";
+
+function shouldPlayIntro() {
+  if (typeof window === "undefined") return false;
+  const hasSharedConfig = new URLSearchParams(window.location.search).has("config");
+  const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return !hasSharedConfig && !prefersReducedMotion;
+}
 
 export default function DesktopApp() {
   const { mode, setMode, activePanel, setActivePanel } = useCustomization();
+  const [introActive, setIntroActive] = useState(shouldPlayIntro);
 
   return (
     <div className="desktop-app-root">
@@ -31,9 +40,11 @@ export default function DesktopApp() {
           <SceneLighting />
           <Flat />
           <DesktopCamera />
+          {introActive && <DesktopIntroTour onFinish={() => setIntroActive(false)} />}
         </Canvas>
       </div>
 
+      <div className={`desktop-ui-layer${introActive ? " is-intro-hidden" : ""}`} aria-hidden={introActive}>
       {/* Desktop Header */}
       <header className="desktop-header">
         <div className="desktop-brand-group">
@@ -44,19 +55,20 @@ export default function DesktopApp() {
         {/* Mode Switcher Tabs */}
         <div className="desktop-mode-switcher">
           <button
-            className={`mode-pill-btn ${mode === "orbit" ? "active" : ""}`}
+            className={`mode-pill-btn mode-orbit ${mode === "orbit" ? "active" : ""}`}
             onClick={() => setMode("orbit")}
           >
             <span>Orbit Overview</span>
           </button>
           <button
-            className={`mode-pill-btn ${mode === "walkthrough" || mode === "customization" ? "active" : ""}`}
-            onClick={() => setMode("walkthrough")}
+            className={`mode-pill-btn mode-explore ${mode === "walkthrough" || mode === "customization" ? "active" : ""}`}
+            onClick={() => setMode(mode === "customization" ? "walkthrough" : "customization")}
+            aria-label="Switch between Explore and Edit mode"
           >
-            <span>First-Person Walkthrough</span>
+            <span>Explore &amp; Edit</span>
           </button>
           <button
-            className={`mode-pill-btn ${mode === "orbit360" ? "active" : ""}`}
+            className={`mode-pill-btn mode-aerial ${mode === "orbit360" ? "active" : ""}`}
             onClick={() => setMode("orbit360")}
           >
             <span>360° Aerial</span>
@@ -96,6 +108,19 @@ export default function DesktopApp() {
 
       {/* Reset Confirmation Dialog */}
       <ResetCustomization />
+      </div>
+
+      {introActive && (
+        <div className="desktop-intro-overlay" aria-label="Property introduction tour">
+          <div className="desktop-intro-title">
+            <span>PRIVATE INTERACTIVE TOUR</span>
+            <h1>Step inside what’s next.</h1>
+          </div>
+          <button className="desktop-intro-skip" type="button" onClick={() => window.dispatchEvent(new Event("desktop-intro-skip"))}>
+            Skip Tour
+          </button>
+        </div>
+      )}
     </div>
   );
 }

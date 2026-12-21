@@ -2,7 +2,7 @@
 import React from "react";
 import { useCustomization } from "../../state/customization";
 
-export default function CustomizationToolbar() {
+export default function CustomizationToolbar({ isDesktop = false }) {
   const {
     mode,
     setMode,
@@ -37,10 +37,14 @@ export default function CustomizationToolbar() {
 
   return (
     <nav
-      className="customization-toolbar"
+      className={`customization-toolbar ${isDesktop ? "desktop-toolbar" : ""}`}
       aria-label="Customization toolbar"
     >
       <div className="toolbar-container">
+        <div
+          className={isDesktop ? "desktop-primary-rail" : undefined}
+          style={isDesktop ? undefined : { display: "contents" }}
+        >
 
         {/* 1. Walls */}
         <button
@@ -190,9 +194,10 @@ export default function CustomizationToolbar() {
             Ceiling {ceilingVisible ? "ON" : "OFF"}
           </span>
         </button>
+        </div>
 
         {/* 5. 360° Aerial */}
-        <button
+        {!isDesktop && <button
           className={`toolbar-btn ${
             mode === "orbit360" ? "active orbit-active" : ""
           }`}
@@ -222,20 +227,26 @@ export default function CustomizationToolbar() {
           </span>
 
           <span className="toolbar-label">360°</span>
-        </button>
+        </button>}
 
         {/* 5. Customization / Walkthrough */}
-        <button
+        <div
+          className={isDesktop ? "desktop-bottom-actions" : undefined}
+          style={isDesktop ? undefined : { display: "contents" }}
+        >
+        {!isDesktop && <button
           className={`toolbar-btn mode-switch ${
-            mode === "customization"
+            mode === "customization" || mode === "walkthrough"
               ? "active orbit-active"
               : ""
           }`}
           onClick={handleModeToggle}
           title={
             mode === "customization"
-              ? "Return to Walkthrough"
-              : "Enter Customization View"
+              ? "Switch to Walkthrough"
+              : mode === "walkthrough"
+                ? "Switch to Edit View"
+                : "Enter Explore & Edit"
           }
         >
           <span className="toolbar-icon">
@@ -275,11 +286,9 @@ export default function CustomizationToolbar() {
           </span>
 
           <span className="toolbar-label">
-            {mode === "customization"
-              ? "Walkthrough"
-              : "Customize"}
+            Explore &amp; Edit
           </span>
-        </button>
+        </button>}
 
         {/* 6. Reset */}
         <button
@@ -303,6 +312,7 @@ export default function CustomizationToolbar() {
 
           <span className="toolbar-label">Reset</span>
         </button>
+        </div>
 
       </div>
     </nav>

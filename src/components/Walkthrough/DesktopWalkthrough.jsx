@@ -20,6 +20,7 @@ export default function DesktopWalkthrough() {
   });
 
   const isLocked = useRef(false);
+  const hasInitializedPose = useRef(false);
 
   const yaw = useRef(0);
   const pitch = useRef(0);
@@ -31,19 +32,21 @@ export default function DesktopWalkthrough() {
     )
   );
 
-  // Initialize camera position near the entrance (walkthrough) or interior (customization)
-  // useLayoutEffect ensures it runs synchronously before paint/useFrame, preventing any 1-frame rotation lag
+  // Initialize at the mode entry point once, then preserve the live view when
+  // switching between Walkthrough and Explore & Edit.
   useLayoutEffect(() => {
-    if (mode === "walkthrough") {
-      playerPos.current.set(2.4, 1.6, 7.2);
+    if (!hasInitializedPose.current) {
+      if (mode === "walkthrough") {
+        playerPos.current.set(2.4, 1.6, 7.2);
+      } else if (mode === "customization") {
+        playerPos.current.set(0, 1.6, 2.0);
+      }
       yaw.current = 0; // Face toward the house / main door (along -Z)
-    } else if (mode === "customization") {
-      playerPos.current.set(0, 1.6, 2.0);
-      yaw.current = 0; // Face toward the interior (along -Z)
+      pitch.current = 0;
+      hasInitializedPose.current = true;
     }
-    pitch.current = 0;
     camera.position.copy(playerPos.current);
-    camera.rotation.set(0, yaw.current, 0, "YXZ");
+    camera.rotation.set(pitch.current, yaw.current, 0, "YXZ");
     if ("fov" in camera) {
       Object.assign(camera, { fov: 60 });
       camera.updateProjectionMatrix();
