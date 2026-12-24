@@ -165,13 +165,13 @@ export default function CustomizationToolbar({ isDesktop = false }) {
           <span className="toolbar-label">Lighting</span>
         </button>
 
-        {/* 4. Ceiling toggle */}
+        {/* Structure: desktop opens the contextual structure drawer; mobile keeps its existing direct toggle. */}
         <button
           className={`toolbar-btn ${
-            !ceilingVisible ? "active orbit-active" : ""
+            isDesktop ? (activePanel === "structure" ? "active" : "") : (!ceilingVisible ? "active orbit-active" : "")
           }`}
-          onClick={() => setCeilingVisible((v) => !v)}
-          title={ceilingVisible ? "Hide Ceiling" : "Show Ceiling"}
+          onClick={() => isDesktop ? togglePanel("structure") : setCeilingVisible((v) => !v)}
+          title={isDesktop ? "Structure options" : (ceilingVisible ? "Hide Ceiling" : "Show Ceiling")}
         >
           <span className="toolbar-icon">
             <svg
@@ -184,16 +184,33 @@ export default function CustomizationToolbar({ isDesktop = false }) {
             >
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
               <polyline points="9 22 9 12 15 12 15 22" />
-              {!ceilingVisible && (
+              {!isDesktop && !ceilingVisible && (
                 <line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" strokeWidth="2" />
               )}
             </svg>
           </span>
 
           <span className="toolbar-label">
-            Ceiling {ceilingVisible ? "ON" : "OFF"}
+            {isDesktop ? "Structure" : `Ceiling ${ceilingVisible ? "ON" : "OFF"}`}
           </span>
         </button>
+
+        {isDesktop && (
+          <button
+            className={`toolbar-btn ${activePanel === "rooms" ? "active" : ""}`}
+            onClick={() => togglePanel("rooms")}
+            title="Room Fly-To shortcuts"
+            aria-label="Room Fly-To shortcuts"
+          >
+            <span className="toolbar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 20 20 4M7 4h13v13" />
+                <path d="M4 4h.01M4 12h.01M12 20h.01" />
+              </svg>
+            </span>
+            <span className="toolbar-label">Room Fly-To</span>
+          </button>
+        )}
         </div>
 
         {/* 5. 360° Aerial */}
@@ -232,7 +249,7 @@ export default function CustomizationToolbar({ isDesktop = false }) {
         {/* 5. Customization / Walkthrough */}
         <div
           className={isDesktop ? "desktop-bottom-actions" : undefined}
-          style={isDesktop ? undefined : { display: "contents" }}
+          style={isDesktop ? { position: "fixed", top: "auto", right: 20, bottom: 20, left: "auto" } : { display: "contents" }}
         >
         {!isDesktop && <button
           className={`toolbar-btn mode-switch ${

@@ -13,7 +13,7 @@ const FURNITURE_FABRIC_COLORS = [
   { name: "Midnight Charcoal", hex: "#1A202C" },
 ];
 
-export default function FurniturePanel({ onClose }) {
+export default function FurniturePanel({ onClose, topView = false, resolvePosition, canPlace }) {
   const {
     furniture,
     selectedFurniture,
@@ -26,10 +26,12 @@ export default function FurniturePanel({ onClose }) {
 
   const [activeTab, setActiveTab] = useState(selectedFurniture ? "edit" : "add");
   const [prevSelectedId, setPrevSelectedId] = useState(selectedFurnitureId);
+  const [placementNotice, setPlacementNotice] = useState("");
 
   // Synchronize active tab during render when selection changes
   if (prevSelectedId !== selectedFurnitureId) {
     setPrevSelectedId(selectedFurnitureId);
+    setPlacementNotice("");
     if (selectedFurnitureId) {
       setActiveTab("edit");
     } else if (activeTab === "edit") {
@@ -47,20 +49,34 @@ export default function FurniturePanel({ onClose }) {
     const current = [...selectedFurniture.position];
     if (axis === "x") current[0] = Math.max(-4.0, Math.min(4.0, current[0] + delta));
     if (axis === "z") current[2] = Math.max(-5.8, Math.min(6.5, current[2] + delta));
-    updateFurniture(selectedFurniture.id, { position: current });
+    const position = topView ? (resolvePosition?.(selectedFurniture, current) ?? current) : current;
+    setPlacementNotice(topView && Math.hypot(position[0] - current[0], position[2] - current[2]) > 0.01
+      ? "Wall or floor edge reached." : "");
+    updateFurniture(selectedFurniture.id, { position });
   };
 
   const handleRotate = (angleDelta) => {
     if (!selectedFurniture) return;
     const currentRot = [...selectedFurniture.rotation];
     currentRot[1] = (currentRot[1] + angleDelta) % (Math.PI * 2);
+    if (topView && canPlace && !canPlace({ ...selectedFurniture, rotation: currentRot })) {
+      setPlacementNotice("Not enough room to rotate here.");
+      return;
+    }
+    setPlacementNotice("");
     updateFurniture(selectedFurniture.id, { rotation: currentRot });
   };
 
   const handleSetScale = (scaleFactor) => {
     if (!selectedFurniture) return;
+    const scale = [scaleFactor, scaleFactor, scaleFactor];
+    if (topView && canPlace && !canPlace({ ...selectedFurniture, scale })) {
+      setPlacementNotice("Not enough room for this size here.");
+      return;
+    }
+    setPlacementNotice("");
     updateFurniture(selectedFurniture.id, {
-      scale: [scaleFactor, scaleFactor, scaleFactor],
+      scale,
     });
   };
 
@@ -145,10 +161,11 @@ export default function FurniturePanel({ onClose }) {
           {/* Position Controls */}
           <div className="control-row-group">
             <span className="control-label">Position (Move on Floor)</span>
+            {topView && <p className="top-view-position-note">Drag in Top View · X {selectedFurniture.position[0].toFixed(2)} m · Z {selectedFurniture.position[2].toFixed(2)} m</p>}
             <div className="dpad-nudge-grid">
               <button
                 className="nudge-btn"
-                onClick={() => handleNudgePosition("z", -0.4)}
+                onClick={() => handleNudgePosition("z", topView ? -0.1 : -0.4)}
                 title="Move Forward"
               >
                 ▲ Forward
@@ -156,14 +173,14 @@ export default function FurniturePanel({ onClose }) {
               <div className="dpad-middle-row">
                 <button
                   className="nudge-btn"
-                  onClick={() => handleNudgePosition("x", -0.4)}
+                  onClick={() => handleNudgePosition("x", topView ? -0.1 : -0.4)}
                   title="Move Left"
                 >
                   ◀ Left
                 </button>
                 <button
                   className="nudge-btn"
-                  onClick={() => handleNudgePosition("x", 0.4)}
+                  onClick={() => handleNudgePosition("x", topView ? 0.1 : 0.4)}
                   title="Move Right"
                 >
                   Right ▶
@@ -171,13 +188,14 @@ export default function FurniturePanel({ onClose }) {
               </div>
               <button
                 className="nudge-btn"
-                onClick={() => handleNudgePosition("z", 0.4)}
+                onClick={() => handleNudgePosition("z", topView ? 0.1 : 0.4)}
                 title="Move Backward"
               >
                 ▼ Backward
               </button>
             </div>
           </div>
+          {topView && placementNotice && <p className="top-view-position-note" role="status">{placementNotice}</p>}
 
           {/* Rotation Controls */}
           <div className="control-row-group">

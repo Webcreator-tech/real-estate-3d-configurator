@@ -13,7 +13,7 @@ export default function App() {
     <CustomizationProvider initialMode={isMobile ? "walkthrough" : "orbit"}>
       <div className="app">
         {isMobile ? <MobileApp /> : <DesktopApp />}
-        <ShareLinkButton />
+        {isMobile && <ShareLinkButton />}
       </div>
     </CustomizationProvider>
   );

@@ -8,7 +8,7 @@ import { OrbitControls } from "@react-three/drei";
  * Auto-rotation runs until interaction, then hands the current camera pose
  * to Orbit Overview so the user's view does not jump.
  */
-export default function Orbit360({ onInteraction }) {
+export default function Orbit360({ onInteraction, suspended = false }) {
   const controlsRef = useRef(null);
   const { camera } = useThree();
   const [autoRotate, setAutoRotate] = useState(true);
@@ -42,7 +42,8 @@ export default function Orbit360({ onInteraction }) {
     <OrbitControls
       ref={controlsRef}
       makeDefault
-      autoRotate={autoRotate}
+      enabled={!suspended}
+      autoRotate={autoRotate && !suspended}
       autoRotateSpeed={1.4}
       enableDamping
       dampingFactor={0.08}

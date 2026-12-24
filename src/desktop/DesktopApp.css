@@ -1,10 +1,10 @@
 :root {
-  --studio-glass: rgba(15, 20, 27, 0.9);
-  --studio-glass-strong: rgba(13, 18, 25, 0.96);
-  --studio-line: rgba(225, 205, 172, 0.2);
-  --studio-champagne: #d2ad72;
-  --studio-champagne-light: #f0d29b;
-  --studio-teal: #83b4c2;
+  --studio-glass: rgba(12, 21, 33, 0.94);
+  --studio-glass-strong: rgba(10, 17, 28, 0.97);
+  --studio-line: rgba(112, 169, 190, 0.24);
+  --studio-champagne: #e39a71;
+  --studio-champagne-light: #ffc094;
+  --studio-teal: #50b3c1;
   --studio-text: #f3efe8;
   --studio-muted: #a9b0b8;
   --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -82,27 +82,27 @@
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 12px 16px;
-  border-radius: 17px;
-  background: linear-gradient(125deg, rgba(28, 34, 42, 0.96), rgba(17, 22, 29, 0.9));
-  border-color: rgba(210, 173, 114, 0.28);
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: linear-gradient(125deg, rgba(19, 34, 48, 0.97), rgba(11, 20, 31, 0.96));
+  border-color: rgba(80, 179, 193, 0.34);
 }
 
 .desktop-brand-group::before {
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
-  border: 1px solid rgba(255, 245, 223, 0.46);
-  border-radius: 8px;
-  background: linear-gradient(135deg, #f0d29b 0%, #d2ad72 48%, #83b4c2 100%);
-  box-shadow: 0 3px 12px rgba(210, 173, 114, 0.22);
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  border: 1px solid rgba(214, 242, 239, 0.58);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #50b3c1 0%, #477ca1 56%, #e39a71 100%);
+  box-shadow: 0 3px 12px rgba(80, 179, 193, 0.23);
   content: "";
 }
 
 .desktop-brand-title {
   color: var(--studio-text);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -112,7 +112,7 @@
   padding-left: 13px;
   border-left: 1px solid var(--studio-line);
   color: var(--studio-muted);
-  font-size: 12px;
+  font-size: 10px;
   white-space: nowrap;
 }
 
@@ -120,24 +120,24 @@
   pointer-events: auto;
   display: flex;
   gap: 4px;
-  padding: 6px;
-  border-radius: 17px;
-  background: linear-gradient(135deg, rgba(23, 29, 37, 0.96), rgba(14, 19, 26, 0.92));
-  border-color: rgba(131, 180, 194, 0.22);
+  padding: 4px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(17, 31, 44, 0.98), rgba(10, 18, 29, 0.97));
+  border-color: rgba(80, 179, 193, 0.32);
 }
 
 .mode-pill-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 0 17px;
+  min-height: 34px;
+  padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 11px;
   background: transparent;
-  color: #e0e3e6;
+  color: #d9e4eb;
   font: inherit;
-  font-size: 12px;
+  font-size: 10px;
   cursor: pointer;
   transition: transform 180ms var(--studio-ease), color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
@@ -154,21 +154,25 @@
 .mode-pill-btn:active { transform: scale(0.98); }
 
 .mode-pill-btn.active {
-  color: #131a21;
-  background: linear-gradient(135deg, #f0d29b, #d2ad72);
-  border-color: rgba(255, 239, 205, 0.58);
+  color: #09212a;
+  background: linear-gradient(135deg, #73d1d0, #3c9eaf);
+  border-color: rgba(187, 244, 239, 0.72);
   font-weight: 650;
-  box-shadow: 0 5px 18px rgba(200, 169, 126, 0.28);
+  box-shadow: 0 4px 14px rgba(61, 171, 187, 0.32);
 }
 
 .mode-pill-btn.mode-explore.active {
-  background: linear-gradient(125deg, #9cc7ce, #83b4c2 52%, #d2ad72);
-  border-color: rgba(209, 239, 239, 0.65);
-  box-shadow: 0 5px 20px rgba(100, 171, 186, 0.3);
+  color: #2b1720;
+  background: linear-gradient(125deg, #ffc38a, #ee986e 58%, #d97972);
+  border-color: rgba(255, 217, 184, 0.72);
+  box-shadow: 0 4px 14px rgba(228, 128, 108, 0.28);
 }
 
 .mode-pill-btn.mode-aerial.active {
-  background: linear-gradient(135deg, #e8c48a, #c89461);
+  color: #111b35;
+  background: linear-gradient(135deg, #a8bdf2, #688bd0);
+  border-color: rgba(208, 221, 255, 0.7);
+  box-shadow: 0 4px 14px rgba(99, 135, 207, 0.3);
 }
 
 .desktop-controls-banner {
@@ -209,12 +213,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   width: max-content;
   max-width: calc(100vw - 300px);
-  padding: 5px 7px;
+  padding: 3px 5px;
   transform: translateX(-50%);
-  border-radius: 15px;
+  border-radius: 12px;
   background: linear-gradient(135deg, rgba(16, 23, 30, 0.95), rgba(25, 31, 38, 0.92));
   border-color: rgba(131, 180, 194, 0.26);
   pointer-events: auto;
@@ -232,14 +236,14 @@
 }
 
 .room-bookmark-bar button {
-  min-height: 38px;
-  padding: 0 12px;
+  min-height: 29px;
+  padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 10px;
   background: transparent;
   color: #d5d9de;
   font: inherit;
-  font-size: 11px;
+  font-size: 9px;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 180ms var(--studio-ease), color 180ms ease, background-color 180ms ease;
@@ -268,17 +272,17 @@
 
 .desktop-toolbar .desktop-primary-rail {
   position: absolute;
-  top: 142px;
-  left: 20px;
+  top: 132px;
+  left: 16px;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  gap: 4px;
+  padding: 7px;
   border: 1px solid var(--studio-line);
-  border-radius: 23px;
-  background: linear-gradient(160deg, rgba(23, 31, 39, 0.96), rgba(12, 18, 25, 0.94));
-  border-color: rgba(131, 180, 194, 0.3);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(17, 32, 45, 0.97), rgba(9, 18, 29, 0.97));
+  border-color: rgba(80, 179, 193, 0.38);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 18px 48px rgba(8, 11, 15, 0.22), inset 0 1px rgba(255, 255, 255, 0.035);
@@ -287,11 +291,11 @@
 
 .desktop-toolbar .desktop-bottom-actions {
   position: absolute;
-  top: 510px;
-  left: 20px;
+  top: 404px;
+  left: 16px;
   z-index: 1;
   display: flex;
-  gap: 8px;
+  gap: 5px;
   pointer-events: auto;
 }
 
@@ -300,7 +304,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 6px;
+  padding: 6px 4px;
   border: 1px solid transparent;
   border-radius: 14px;
   background: transparent;
@@ -311,16 +315,16 @@
 }
 
 .desktop-toolbar .desktop-primary-rail .toolbar-btn {
-  width: 64px;
-  min-width: 64px;
-  min-height: 60px;
+  width: 54px;
+  min-width: 54px;
+  min-height: 48px;
   flex-direction: column;
 }
 
 .desktop-toolbar .desktop-bottom-actions .toolbar-btn {
-  width: 86px;
-  min-width: 86px;
-  min-height: 60px;
+  width: 76px;
+  min-width: 76px;
+  min-height: 48px;
   flex-direction: column;
   border-color: var(--studio-line);
   background: var(--studio-glass);
@@ -328,8 +332,8 @@
 }
 
 .desktop-toolbar .desktop-bottom-actions .reset-btn {
-  width: 90px;
-  min-width: 90px;
+  width: 76px;
+  min-width: 76px;
 }
 
 .desktop-toolbar .toolbar-btn:hover,
@@ -351,7 +355,8 @@
 }
 
 .desktop-toolbar .toolbar-icon { display: flex; align-items: center; justify-content: center; }
-.desktop-toolbar .toolbar-label { margin-top: 6px; color: inherit; font-size: 10px; line-height: 1.15; text-align: center; }
+.desktop-toolbar .toolbar-icon svg { width: 17px; height: 17px; }
+.desktop-toolbar .toolbar-label { margin-top: 3px; color: inherit; font-size: 8px; line-height: 1.1; text-align: center; }
 
 .desktop-app-root .customization-panel {
   position: absolute;
@@ -361,14 +366,14 @@
   left: auto;
   z-index: 33;
   box-sizing: border-box;
-  width: min(340px, calc(100vw - 150px));
+  width: min(320px, calc(100vw - 150px));
   max-height: min(78vh, 720px);
   padding: 22px;
   overflow: auto;
   transform: translateY(-50%);
   border-radius: 23px;
   background: linear-gradient(145deg, rgba(20, 27, 35, 0.97), rgba(12, 17, 24, 0.96));
-  border-color: rgba(210, 173, 114, 0.25);
+  border-color: rgba(80, 179, 193, 0.28);
   box-shadow: 0 28px 75px rgba(4, 7, 11, 0.38), inset 0 1px rgba(255, 255, 255, 0.06);
   animation: studio-drawer-in 360ms var(--studio-ease) both;
 }
@@ -400,12 +405,12 @@
 .desktop-app-root .furniture-catalog-card:hover,
 .desktop-app-root .lighting-preset-card:hover { transform: translateY(-1px); border-color: rgba(131, 180, 194, 0.42); background-color: rgba(131, 180, 194, 0.09); }
 .desktop-app-root .color-swatch-btn.selected,
-.desktop-app-root .lighting-preset-card.active { border-color: #e8c48a; background: linear-gradient(120deg, rgba(210, 173, 114, 0.21), rgba(131, 180, 194, 0.13)); box-shadow: 0 0 0 1px rgba(232, 196, 138, 0.16); }
+.desktop-app-root .lighting-preset-card.active { border-color: #66cbd0; background: linear-gradient(120deg, rgba(80, 179, 193, 0.22), rgba(227, 154, 113, 0.13)); box-shadow: 0 0 0 1px rgba(102, 203, 208, 0.2); }
 .desktop-app-root .color-swatch-name,
 .desktop-app-root .furniture-catalog-card .item-name,
 .desktop-app-root .preset-title { color: #f0f2f3; }
 .desktop-app-root .finish-pill { color: #d6dde2; background: rgba(236, 240, 242, 0.07); border-color: rgba(236, 240, 242, 0.14); }
-.desktop-app-root .finish-pill.active { color: #172029; background: linear-gradient(135deg, #f0d29b, #d2ad72); border-color: #f0d29b; }
+.desktop-app-root .finish-pill.active { color: #1e1820; background: linear-gradient(135deg, #ffc38a, #e78970); border-color: #ffc38a; }
 
 .desktop-app-root .advanced-lighting-section {
   margin-top: 18px;
@@ -487,4 +492,691 @@
 
 @media (prefers-reduced-motion: reduce) {
   .desktop-ui-layer, .desktop-toolbar .toolbar-btn, .mode-pill-btn, .room-bookmark-bar button, .desktop-intro-overlay, .desktop-intro-skip { animation: none !important; transition: none !important; }
+}
+
+/* Lighter architectural palette and tighter desktop sizing for 125% zoom. */
+:root {
+  --studio-glass: rgba(249, 248, 244, 0.94);
+  --studio-glass-strong: rgba(253, 252, 249, 0.98);
+  --studio-line: rgba(39, 61, 77, 0.16);
+  --studio-champagne: #e17756;
+  --studio-champagne-light: #f5a47d;
+  --studio-teal: #188c9f;
+  --studio-text: #172535;
+  --studio-muted: #586a79;
+}
+
+.desktop-app-root { color: #172535; }
+.desktop-app-root .desktop-brand-group {
+  padding: 7px 11px;
+  gap: 8px;
+  border-color: rgba(24, 140, 159, 0.25);
+  background: linear-gradient(130deg, rgba(255, 253, 248, 0.97), rgba(230, 239, 239, 0.94)) !important;
+  box-shadow: 0 9px 28px rgba(20, 39, 52, 0.12), inset 0 1px #fff;
+}
+.desktop-brand-group::before {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(135deg, #48bac3, #488fc2 58%, #e17756);
+}
+.desktop-brand-title { color: #192b3b; font-size: 12px; }
+.desktop-brand-subtitle { color: #5b6c79; font-size: 9px; }
+
+.desktop-app-root .desktop-mode-switcher {
+  gap: 2px;
+  padding: 3px;
+  border-color: rgba(24, 140, 159, 0.2);
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.98), rgba(231, 239, 240, 0.96)) !important;
+  box-shadow: 0 10px 28px rgba(20, 39, 52, 0.14), inset 0 1px #fff;
+}
+.desktop-app-root .desktop-mode-switcher .mode-pill-btn {
+  min-height: 30px;
+  padding-inline: 10px;
+  border-radius: 9px;
+  color: #43596a;
+  font-size: 9px;
+}
+.desktop-app-root .desktop-mode-switcher .mode-pill-btn:hover,
+.desktop-app-root .desktop-mode-switcher .mode-pill-btn:focus-visible {
+  color: #15303c;
+  background: rgba(24, 140, 159, 0.1);
+  border-color: rgba(24, 140, 159, 0.22);
+}
+.desktop-app-root .desktop-mode-switcher .mode-orbit.active {
+  color: #fff;
+  background: linear-gradient(135deg, #38aab6, #187f9c);
+  border-color: #58c6ca;
+  box-shadow: 0 3px 10px rgba(24, 127, 156, 0.24);
+}
+.desktop-app-root .desktop-mode-switcher .mode-explore.active {
+  color: #fff;
+  background: linear-gradient(135deg, #eea16f, #d96c5d);
+  border-color: #f0ad83;
+  box-shadow: 0 3px 10px rgba(217, 108, 93, 0.22);
+}
+.desktop-app-root .desktop-mode-switcher .mode-aerial.active {
+  color: #fff;
+  background: linear-gradient(135deg, #758fce, #4c68ad);
+  border-color: #91a8e2;
+  box-shadow: 0 3px 10px rgba(76, 104, 173, 0.22);
+}
+
+.desktop-toolbar .desktop-primary-rail {
+  top: 122px;
+  left: 16px;
+  gap: 3px;
+  padding: 6px;
+  border-color: rgba(34, 91, 108, 0.2);
+  border-radius: 15px;
+  background: linear-gradient(160deg, rgba(255, 253, 248, 0.97), rgba(228, 238, 239, 0.96)) !important;
+  box-shadow: 0 11px 30px rgba(20, 39, 52, 0.15), inset 0 1px #fff;
+}
+.desktop-toolbar .desktop-primary-rail .toolbar-btn {
+  width: 50px;
+  min-width: 50px;
+  min-height: 44px;
+  padding: 4px 2px;
+  border-radius: 10px;
+  color: #526575;
+}
+.desktop-toolbar .desktop-primary-rail .toolbar-btn:hover,
+.desktop-toolbar .desktop-primary-rail .toolbar-btn:focus-visible {
+  color: #173744;
+  background: rgba(24, 140, 159, 0.1);
+  border-color: rgba(24, 140, 159, 0.24);
+}
+.desktop-toolbar .desktop-primary-rail .toolbar-btn.active {
+  color: #126c7c;
+  background: linear-gradient(135deg, rgba(85, 197, 201, 0.28), rgba(65, 145, 184, 0.16));
+  border-color: rgba(24, 140, 159, 0.36);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.7);
+}
+.desktop-toolbar .toolbar-icon svg { width: 15px; height: 15px; }
+.desktop-toolbar .toolbar-label { margin-top: 2px; color: inherit; font-size: 7.5px; }
+.desktop-toolbar .toolbar-status-dot { background: #e17756; box-shadow: 0 0 7px rgba(225, 119, 86, 0.42); }
+.desktop-toolbar .desktop-bottom-actions { top: 377px; left: 16px; }
+.desktop-toolbar .desktop-bottom-actions .reset-btn {
+  width: 68px;
+  min-width: 68px;
+  min-height: 42px;
+  border-color: rgba(217, 108, 93, 0.22);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 248, 242, 0.98), rgba(250, 228, 220, 0.96));
+  color: #a94e48;
+  box-shadow: 0 6px 16px rgba(25, 43, 54, 0.12);
+}
+.desktop-toolbar .desktop-bottom-actions .reset-btn:hover {
+  color: #883a38;
+  border-color: rgba(217, 108, 93, 0.45);
+  background: #ffece4;
+}
+
+.desktop-app-root .room-bookmark-bar {
+  gap: 1px;
+  padding: 3px 4px;
+  border-radius: 11px;
+  border-color: rgba(24, 140, 159, 0.2);
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.96), rgba(231, 240, 240, 0.94));
+  box-shadow: 0 8px 24px rgba(20, 39, 52, 0.14), inset 0 1px #fff;
+}
+.desktop-app-root .room-bookmark-title { color: #c35f4d; font-size: 8px; padding-inline: 5px; }
+.desktop-app-root .room-bookmark-bar button {
+  min-height: 26px;
+  padding-inline: 7px;
+  border-radius: 8px;
+  color: #425869;
+  font-size: 8px;
+}
+.desktop-app-root .room-bookmark-bar button:hover,
+.desktop-app-root .room-bookmark-bar button:focus-visible {
+  color: #125d6c;
+  background: rgba(24, 140, 159, 0.11);
+  border-color: rgba(24, 140, 159, 0.18);
+}
+
+.desktop-app-root .customization-panel {
+  width: min(310px, calc(100vw - 150px));
+  padding: 18px;
+  border-color: rgba(24, 140, 159, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 253, 249, 0.98), rgba(233, 240, 239, 0.97)) !important;
+  box-shadow: 0 20px 58px rgba(20, 39, 52, 0.22), inset 0 1px #fff;
+}
+.desktop-app-root .customization-panel h2,
+.desktop-app-root .customization-panel h3 { color: #172b3a; }
+.desktop-app-root .customization-panel p,
+.desktop-app-root .customization-panel label { color: #526574; }
+.desktop-app-root .panel-close-btn { color: #385263; background: rgba(24, 140, 159, 0.08); border: 1px solid rgba(24, 140, 159, 0.16); }
+.desktop-app-root .panel-close-btn:hover { color: #125b69; background: rgba(24, 140, 159, 0.15); }
+.desktop-app-root .panel-badge,
+.desktop-app-root .panel-title-group .panel-badge,
+.desktop-app-root .advanced-title { color: #c35f4d; }
+.desktop-app-root .panel-header { border-bottom-color: rgba(41, 82, 96, 0.13); }
+.desktop-app-root .selected-target { color: #205163; background: rgba(65, 174, 185, 0.1); border-color: rgba(24, 140, 159, 0.24); }
+.desktop-app-root .color-swatch-btn,
+.desktop-app-root .furniture-catalog-card,
+.desktop-app-root .lighting-preset-card {
+  color: #263b4b;
+  background: rgba(37, 66, 82, 0.045);
+  border-color: rgba(37, 66, 82, 0.12);
+}
+.desktop-app-root .color-swatch-btn.selected,
+.desktop-app-root .lighting-preset-card.active {
+  color: #123b48;
+  border-color: #2999a8;
+  background: linear-gradient(120deg, rgba(71, 186, 194, 0.17), rgba(83, 142, 192, 0.09));
+  box-shadow: 0 0 0 1px rgba(41, 153, 168, 0.13);
+}
+.desktop-app-root .color-swatch-name,
+.desktop-app-root .preset-title { color: #263b4b; }
+.desktop-app-root .finish-pill { color: #526574; background: rgba(44, 72, 87, 0.05); border-color: rgba(44, 72, 87, 0.13); }
+.desktop-app-root .finish-pill.active { color: #fff; background: linear-gradient(135deg, #e99069, #d76562); border-color: #df8068; }
+.desktop-app-root .advanced-lighting-section { border-top-color: rgba(41, 82, 96, 0.15); }
+.desktop-app-root .slider-label-row { color: #536777; }
+.desktop-app-root .slider-val { color: #183b4b; }
+.desktop-app-root .custom-range-slider { background: linear-gradient(90deg, #258da1, #e58b68); }
+.desktop-app-root .custom-range-slider::-webkit-slider-thumb { background: #168b9d; box-shadow: 0 0 0 4px rgba(22, 139, 157, 0.14); }
+
+.desktop-app-root .desktop-controls-banner {
+  padding: 7px 11px;
+  border-color: rgba(24, 140, 159, 0.2);
+  border-radius: 10px;
+  background: rgba(249, 248, 244, 0.92);
+  color: #40576a;
+  font-size: 9px;
+  box-shadow: 0 8px 24px rgba(20, 39, 52, 0.12);
+}
+.desktop-app-root .desktop-controls-banner kbd { color: #176f82; background: rgba(24, 140, 159, 0.08); border-color: rgba(24, 140, 159, 0.18); font-size: 9px; }
+.desktop-app-root .desktop-intro-title h1 { color: #f6f3ed; }
+.desktop-app-root .desktop-intro-title span { color: #ffbd94; }
+.desktop-app-root .desktop-intro-skip { color: #f4f2ee; background: rgba(12, 21, 33, 0.78); border-color: rgba(255, 192, 148, 0.32); }
+.app:has(.desktop-app-root) > button[aria-live="polite"] {
+  top: 65px !important;
+  left: 20px !important;
+  padding: 6px 10px !important;
+  border-radius: 9px !important;
+  border-color: rgba(24, 140, 159, 0.2) !important;
+  background: rgba(249, 248, 244, 0.95) !important;
+  color: #1c3a4a !important;
+  font-size: 10px !important;
+  box-shadow: 0 6px 18px rgba(20, 39, 52, 0.12) !important;
+}
+
+@media (max-width: 1000px) {
+  .desktop-toolbar .desktop-primary-rail { top: 116px; left: 10px; padding: 5px; gap: 2px; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn { width: 46px; min-width: 46px; min-height: 41px; }
+  .desktop-toolbar .desktop-bottom-actions { top: 351px; left: 10px; }
+  .desktop-app-root .desktop-mode-switcher .mode-pill-btn { min-height: 28px; padding-inline: 8px; font-size: 8px; }
+}
+
+@media (max-width: 720px) {
+  .desktop-toolbar .desktop-primary-rail { top: auto; bottom: 16px; left: 10px; right: 100px; padding: 4px; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn { width: 40px; min-width: 40px; min-height: 40px; }
+  .desktop-toolbar .desktop-bottom-actions { top: auto; right: 10px; bottom: 16px; left: auto; }
+  .desktop-toolbar .desktop-bottom-actions .reset-btn { width: 62px; min-width: 62px; min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-app-root *, .app:has(.desktop-app-root) > button[aria-live="polite"] { transition: none !important; animation: none !important; }
+}
+
+/* Add a visible sea-glass palette and restore comfortable reading size. */
+:root {
+  --studio-glass: rgba(226, 240, 239, 0.97);
+  --studio-glass-strong: rgba(239, 246, 244, 0.99);
+  --studio-line: rgba(31, 112, 125, 0.28);
+  --studio-teal: #087f8c;
+  --studio-champagne: #df7959;
+  --studio-champagne-light: #ef9b78;
+  --studio-text: #183142;
+  --studio-muted: #496271;
+}
+
+.desktop-app-root .desktop-brand-group {
+  padding: 8px 13px;
+  gap: 9px;
+  background: linear-gradient(120deg, #d7eeea, #e4eef4 66%, #f5e1d9) !important;
+  border-color: rgba(8, 127, 140, 0.34);
+  box-shadow: 0 8px 24px rgba(23, 59, 70, 0.15), inset 0 1px rgba(255, 255, 255, 0.9);
+}
+.desktop-app-root .desktop-brand-group::before {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+  background: linear-gradient(135deg, #39b7b6 0%, #477fb7 56%, #e77d5a 100%);
+}
+.desktop-app-root .desktop-brand-title { color: #173244; font-size: 13px; }
+.desktop-app-root .desktop-brand-subtitle { color: #4d6572; font-size: 10px; }
+
+.desktop-app-root .desktop-mode-switcher {
+  background: linear-gradient(135deg, #e5f1ef, #dce9f0) !important;
+  border-color: rgba(8, 127, 140, 0.3);
+  box-shadow: 0 8px 24px rgba(23, 59, 70, 0.16), inset 0 1px rgba(255, 255, 255, 0.92);
+}
+.desktop-app-root .desktop-mode-switcher .mode-pill-btn {
+  min-height: 34px;
+  padding-inline: 12px;
+  color: #405e6e;
+  font-size: 10px;
+}
+.desktop-app-root .desktop-mode-switcher .mode-pill-btn:hover,
+.desktop-app-root .desktop-mode-switcher .mode-pill-btn:focus-visible {
+  color: #123b4b;
+  background: rgba(8, 127, 140, 0.12);
+  border-color: rgba(8, 127, 140, 0.25);
+}
+.desktop-app-root .desktop-mode-switcher .mode-orbit.active {
+  color: #fff;
+  background: linear-gradient(135deg, #32b3b4, #087f8c);
+  border-color: #48c6c2;
+  box-shadow: 0 4px 12px rgba(8, 127, 140, 0.3);
+}
+.desktop-app-root .desktop-mode-switcher .mode-explore.active {
+  color: #fff;
+  background: linear-gradient(135deg, #f3a274, #d96959);
+  border-color: #f4b08b;
+  box-shadow: 0 4px 12px rgba(217, 105, 89, 0.27);
+}
+.desktop-app-root .desktop-mode-switcher .mode-aerial.active {
+  color: #fff;
+  background: linear-gradient(135deg, #829cdb, #4f6bb6);
+  border-color: #a1b5ec;
+  box-shadow: 0 4px 12px rgba(79, 107, 182, 0.28);
+}
+
+.desktop-toolbar .desktop-primary-rail {
+  background: linear-gradient(160deg, #e4f1ee, #d8e8ed) !important;
+  border-color: rgba(8, 127, 140, 0.34);
+  box-shadow: 0 10px 28px rgba(23, 59, 70, 0.18), inset 0 1px rgba(255, 255, 255, 0.95);
+}
+.desktop-toolbar .desktop-primary-rail .toolbar-btn {
+  width: 56px;
+  min-width: 56px;
+  min-height: 49px;
+  border-radius: 11px;
+  color: #48616e;
+}
+.desktop-toolbar .desktop-primary-rail .toolbar-btn:hover,
+.desktop-toolbar .desktop-primary-rail .toolbar-btn:focus-visible {
+  color: #145665;
+  background: rgba(8, 127, 140, 0.13);
+  border-color: rgba(8, 127, 140, 0.28);
+}
+.desktop-toolbar .desktop-primary-rail .toolbar-btn.active {
+  color: #075d68;
+  background: linear-gradient(135deg, rgba(62, 193, 190, 0.36), rgba(75, 146, 193, 0.21));
+  border-color: rgba(8, 127, 140, 0.46);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.82), 0 3px 9px rgba(22, 115, 133, 0.12);
+}
+.desktop-toolbar .toolbar-icon svg { width: 18px; height: 18px; }
+.desktop-toolbar .toolbar-label { margin-top: 3px; font-size: 9px; line-height: 1.1; }
+.desktop-toolbar .toolbar-status-dot { background: #e17756; }
+.desktop-toolbar .desktop-bottom-actions { top: 413px; }
+.desktop-toolbar .desktop-bottom-actions .reset-btn {
+  width: 76px;
+  min-width: 76px;
+  min-height: 47px;
+  border-color: rgba(217, 105, 89, 0.3);
+  background: linear-gradient(135deg, #fff0e7, #f5d7cf);
+  color: #a74443;
+  box-shadow: 0 7px 17px rgba(23, 59, 70, 0.14);
+}
+.desktop-toolbar .desktop-bottom-actions .reset-btn:hover {
+  color: #87333a;
+  background: #ffe4d7;
+  border-color: rgba(217, 105, 89, 0.5);
+}
+
+.desktop-app-root .room-bookmark-bar {
+  padding: 4px 6px;
+  border-radius: 13px;
+  background: linear-gradient(130deg, rgba(229, 242, 239, 0.98), rgba(219, 233, 240, 0.97));
+  border-color: rgba(8, 127, 140, 0.3);
+  box-shadow: 0 8px 23px rgba(23, 59, 70, 0.16), inset 0 1px rgba(255, 255, 255, 0.9);
+}
+.desktop-app-root .room-bookmark-title { color: #d16452; font-size: 9px; }
+.desktop-app-root .room-bookmark-bar button {
+  min-height: 31px;
+  padding-inline: 9px;
+  color: #3c5868;
+  font-size: 9px;
+}
+.desktop-app-root .room-bookmark-bar button:hover,
+.desktop-app-root .room-bookmark-bar button:focus-visible {
+  color: #075f6b;
+  background: rgba(8, 127, 140, 0.13);
+  border-color: rgba(8, 127, 140, 0.22);
+}
+
+.desktop-app-root .customization-panel {
+  background: linear-gradient(145deg, rgba(242, 247, 243, 0.99), rgba(221, 235, 239, 0.98)) !important;
+  border-color: rgba(8, 127, 140, 0.3);
+  box-shadow: 0 19px 54px rgba(23, 59, 70, 0.23), inset 0 1px rgba(255, 255, 255, 0.95);
+}
+.desktop-app-root .color-swatch-btn,
+.desktop-app-root .furniture-catalog-card,
+.desktop-app-root .lighting-preset-card {
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(38, 87, 105, 0.16);
+}
+.desktop-app-root .color-swatch-btn:hover,
+.desktop-app-root .furniture-catalog-card:hover,
+.desktop-app-root .lighting-preset-card:hover {
+  background: rgba(213, 239, 238, 0.8);
+  border-color: rgba(8, 127, 140, 0.42);
+}
+.desktop-app-root .color-swatch-btn.selected,
+.desktop-app-root .lighting-preset-card.active {
+  color: #104653;
+  background: linear-gradient(120deg, rgba(56, 185, 190, 0.25), rgba(111, 151, 207, 0.16));
+  border-color: #168c9d;
+  box-shadow: 0 0 0 1px rgba(22, 140, 157, 0.18);
+}
+.desktop-app-root .selected-target { background: rgba(53, 177, 184, 0.16); border-color: rgba(8, 127, 140, 0.32); }
+.desktop-app-root .finish-pill.active { background: linear-gradient(135deg, #f3a274, #d96959); border-color: #d96959; }
+
+.app:has(.desktop-app-root) > button[aria-live="polite"] {
+  padding: 7px 11px !important;
+  font-size: 11px !important;
+  background: linear-gradient(120deg, #e4f1ee, #f5e1d8) !important;
+  border-color: rgba(8, 127, 140, 0.3) !important;
+  color: #163b49 !important;
+  box-shadow: 0 7px 18px rgba(23, 59, 70, 0.15) !important;
+}
+
+@media (max-width: 1000px) {
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn { width: 52px; min-width: 52px; min-height: 46px; }
+  .desktop-toolbar .desktop-bottom-actions { top: 386px; }
+  .desktop-app-root .desktop-mode-switcher .mode-pill-btn { min-height: 31px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-app-root *, .app:has(.desktop-app-root) > button[aria-live="polite"] { transition: none !important; animation: none !important; }
+}
+
+/* Desktop reference layout: charcoal glass studio with a left category rail and adjacent drawer. */
+@media (min-width: 721px) {
+  .desktop-app-root {
+    --studio-glass: rgba(21, 26, 30, 0.9);
+    --studio-glass-strong: rgba(17, 21, 25, 0.96);
+    --studio-line: rgba(200, 169, 126, 0.2);
+    --studio-champagne: #c8a97e;
+    --studio-champagne-light: #d6ba8e;
+    --studio-teal: #7fa6b8;
+    --studio-text: #f3efe8;
+    --studio-muted: #a9b0b8;
+  }
+
+  .desktop-header { inset: 16px 20px auto; }
+  .desktop-app-root .desktop-brand-group {
+    gap: 9px;
+    padding: 8px 13px;
+    border-color: rgba(200, 169, 126, 0.26);
+    background: linear-gradient(135deg, rgba(25, 31, 34, 0.95), rgba(20, 25, 29, 0.91)) !important;
+  }
+  .desktop-app-root .desktop-brand-group > button[aria-live="polite"] {
+    position: static !important;
+    inset: auto !important;
+    z-index: auto !important;
+    flex: 0 0 auto;
+    margin-left: 4px;
+    padding: 7px 10px !important;
+    border: 1px solid rgba(200, 169, 126, 0.28) !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.075) !important;
+    color: #f3efe8 !important;
+    font-size: 9px !important;
+    font-weight: 600;
+    box-shadow: none !important;
+  }
+  .desktop-app-root .desktop-brand-group > button[aria-live="polite"]:hover,
+  .desktop-app-root .desktop-brand-group > button[aria-live="polite"]:focus-visible {
+    border-color: rgba(214, 186, 142, 0.52) !important;
+    background: rgba(200, 169, 126, 0.12) !important;
+    outline: none;
+  }
+  .desktop-app-root .desktop-brand-group::before {
+    width: 6px;
+    height: 6px;
+    flex-basis: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--studio-champagne-light);
+    box-shadow: 0 0 12px rgba(214, 186, 142, 0.72);
+  }
+  .desktop-app-root .desktop-brand-title { color: #f3efe8; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; }
+  .desktop-app-root .desktop-brand-subtitle { color: #a9b0b8; font-size: 9px; }
+
+  .desktop-app-root .desktop-mode-switcher {
+    border-color: rgba(200, 169, 126, 0.24);
+    background: rgba(21, 26, 30, 0.9) !important;
+  }
+  .desktop-app-root .desktop-mode-switcher .mode-pill-btn { min-height: 32px; font-size: 10px; color: #d9dcde; }
+  .desktop-app-root .desktop-mode-switcher .mode-pill-btn.active,
+  .desktop-app-root .desktop-mode-switcher .mode-orbit.active,
+  .desktop-app-root .desktop-mode-switcher .mode-explore.active,
+  .desktop-app-root .desktop-mode-switcher .mode-aerial.active {
+    color: #241e16;
+    background: linear-gradient(135deg, #d6ba8e, #bd9c6b);
+    border-color: rgba(255, 235, 198, 0.68);
+    box-shadow: 0 4px 14px rgba(200, 169, 126, 0.2);
+  }
+  .desktop-app-root .desktop-mode-switcher .mode-pill-btn:hover,
+  .desktop-app-root .desktop-mode-switcher .mode-pill-btn:focus-visible {
+    color: #f3efe8;
+    background: rgba(127, 166, 184, 0.13);
+    border-color: rgba(127, 166, 184, 0.24);
+  }
+
+  .app:has(.desktop-app-root) > button[aria-live="polite"] {
+    top: 18px !important;
+    left: 390px !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    border-color: rgba(200, 169, 126, 0.25) !important;
+    background: rgba(21, 26, 30, 0.91) !important;
+    color: #f3efe8 !important;
+    font-size: 10px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  .desktop-toolbar .desktop-primary-rail {
+    top: 112px;
+    left: 20px;
+    gap: 3px;
+    padding: 7px;
+    border-radius: 15px;
+    border-color: rgba(200, 169, 126, 0.2);
+    background: linear-gradient(160deg, rgba(23, 29, 32, 0.94), rgba(17, 22, 25, 0.93)) !important;
+    box-shadow: 0 15px 42px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.04);
+  }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn {
+    width: 48px;
+    min-width: 48px;
+    min-height: 46px;
+    border-radius: 10px;
+    color: #b6bdc0;
+  }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:nth-child(1) { order: 1; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:nth-child(3) { order: 2; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:nth-child(2) { order: 3; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:nth-child(4) { order: 4; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:nth-child(5) { order: 5; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:nth-child(6) { order: 6; }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:hover,
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn:focus-visible {
+    color: #f3efe8;
+    background: rgba(127, 166, 184, 0.13);
+    border-color: rgba(127, 166, 184, 0.25);
+  }
+  .desktop-toolbar .desktop-primary-rail .toolbar-btn.active {
+    color: var(--studio-champagne-light);
+    background: rgba(200, 169, 126, 0.14);
+    border-color: rgba(200, 169, 126, 0.34);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
+  }
+  .desktop-toolbar .toolbar-icon svg { width: 18px; height: 18px; }
+  .desktop-toolbar .toolbar-label { margin-top: 3px; font-size: 8px; }
+  .desktop-toolbar .toolbar-status-dot { background: #7fa6b8; }
+  .desktop-toolbar .desktop-bottom-actions { top: auto; right: 20px !important; bottom: 20px !important; left: auto !important; }
+  .desktop-toolbar .desktop-bottom-actions .reset-btn {
+    width: 82px;
+    min-width: 82px;
+    min-height: 37px;
+    flex-direction: row;
+    gap: 7px;
+    padding: 0 11px;
+    border-color: rgba(200, 169, 126, 0.24);
+    border-radius: 11px;
+    background: rgba(21, 26, 30, 0.88);
+    color: #d5d9db;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  }
+  .desktop-toolbar .desktop-bottom-actions .reset-btn:hover {
+    color: var(--studio-champagne-light);
+    border-color: rgba(200, 169, 126, 0.44);
+    background: rgba(29, 35, 39, 0.96);
+  }
+  .desktop-toolbar .desktop-bottom-actions .toolbar-icon svg { width: 15px; height: 15px; }
+  .desktop-toolbar .desktop-bottom-actions .toolbar-label { margin: 0; font-size: 9px; }
+
+  .desktop-app-root .customization-panel {
+    top: 112px;
+    right: auto;
+    bottom: auto;
+    left: 91px;
+    width: min(302px, calc(100vw - 118px));
+    max-height: calc(100vh - 132px);
+    height: auto;
+    padding: 17px;
+    transform: none;
+    border-radius: 15px;
+    border-color: rgba(200, 169, 126, 0.22);
+    background: linear-gradient(145deg, rgba(25, 31, 34, 0.96), rgba(18, 23, 26, 0.95)) !important;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.045);
+    animation: desktop-drawer-in 250ms var(--studio-ease) both;
+  }
+  @keyframes desktop-drawer-in {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .desktop-app-root .customization-panel h2,
+  .desktop-app-root .customization-panel h3 { color: #f3efe8; }
+  .desktop-app-root .customization-panel p,
+  .desktop-app-root .customization-panel label { color: #a9b0b8; }
+  .desktop-app-root .customization-panel .panel-badge { color: #d6ba8e; }
+  .desktop-app-root .customization-panel .panel-header { border-bottom-color: rgba(200, 169, 126, 0.17); }
+  .desktop-app-root .customization-panel .panel-close-btn { color: #a9b0b8; background: rgba(127, 166, 184, 0.09); border-color: rgba(127, 166, 184, 0.16); }
+  .desktop-app-root .customization-panel .panel-close-btn:hover { color: #f3efe8; background: rgba(127, 166, 184, 0.17); }
+  .desktop-app-root .color-swatch-btn,
+  .desktop-app-root .furniture-catalog-card,
+  .desktop-app-root .lighting-preset-card {
+    color: #e8e7e2;
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(243, 239, 232, 0.11);
+  }
+  .desktop-app-root .color-swatch-btn:hover,
+  .desktop-app-root .furniture-catalog-card:hover,
+  .desktop-app-root .lighting-preset-card:hover {
+    color: #f3efe8;
+    background: rgba(127, 166, 184, 0.1);
+    border-color: rgba(127, 166, 184, 0.36);
+  }
+  .desktop-app-root .color-swatch-btn.selected,
+  .desktop-app-root .lighting-preset-card.active {
+    color: #f3efe8;
+    background: rgba(200, 169, 126, 0.12);
+    border-color: #c8a97e;
+    box-shadow: 0 0 0 1px rgba(200, 169, 126, 0.12);
+  }
+  .desktop-app-root .color-swatch-name,
+  .desktop-app-root .furniture-catalog-card .item-name,
+  .desktop-app-root .preset-title { color: #f3efe8; }
+  .desktop-app-root .finish-pill { color: #c9cdd0; background: rgba(255, 255, 255, 0.055); border-color: rgba(243, 239, 232, 0.12); }
+  .desktop-app-root .finish-pill.active { color: #241e16; background: #c8a97e; border-color: #d6ba8e; }
+  .desktop-app-root .selected-target { color: #f3efe8; background: rgba(127, 166, 184, 0.11); border-color: rgba(127, 166, 184, 0.28); }
+  .desktop-app-root .advanced-lighting-section { border-top-color: rgba(200, 169, 126, 0.18); }
+  .desktop-app-root .advanced-title { color: #d6ba8e; }
+  .desktop-app-root .slider-label-row { color: #a9b0b8; }
+  .desktop-app-root .slider-val { color: #f3efe8; }
+  .desktop-app-root .custom-range-slider { background: linear-gradient(90deg, #7fa6b8, #c8a97e); }
+  .desktop-app-root .custom-range-slider::-webkit-slider-thumb { background: #d6ba8e; box-shadow: 0 0 0 4px rgba(200, 169, 126, 0.13); }
+
+  .desktop-room-bookmark-panel .room-bookmark-bar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    transform: none;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .desktop-room-bookmark-panel .room-bookmark-title { width: 100%; padding: 0 0 7px; color: #d6ba8e; }
+  .desktop-room-bookmark-panel .room-bookmark-bar button {
+    min-height: 34px;
+    padding: 0 9px;
+    color: #d7dadd;
+    font-size: 10px;
+  }
+  .desktop-room-bookmark-panel .room-bookmark-bar button:hover,
+  .desktop-room-bookmark-panel .room-bookmark-bar button:focus-visible { color: #f3efe8; background: rgba(127, 166, 184, 0.12); border-color: rgba(127, 166, 184, 0.22); }
+  .desktop-structure-panel .desktop-ceiling-toggle {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 13px;
+    padding: 0 12px;
+    border: 1px solid rgba(127, 166, 184, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    color: #e6e6e1;
+    font: inherit;
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .desktop-structure-panel .desktop-ceiling-toggle strong { margin-left: auto; color: #a9b0b8; font-size: 9px; letter-spacing: 0.08em; }
+  .desktop-structure-panel .desktop-ceiling-toggle.is-on strong { color: #d6ba8e; }
+  .desktop-toggle-track { display: flex; align-items: center; width: 30px; height: 17px; padding: 2px; border-radius: 20px; background: #555d60; transition: background-color 180ms ease; }
+  .desktop-toggle-track span { width: 13px; height: 13px; border-radius: 50%; background: #e7e7e2; transition: transform 180ms var(--studio-ease); }
+  .desktop-ceiling-toggle.is-on .desktop-toggle-track { background: #a98757; }
+  .desktop-ceiling-toggle.is-on .desktop-toggle-track span { transform: translateX(13px); }
+
+  .desktop-app-root > .desktop-ui-layer > .room-bookmark-bar {
+    bottom: 20px;
+    left: calc(50% - 44px);
+    max-width: calc(100vw - 230px);
+    border-color: rgba(200, 169, 126, 0.2);
+    background: rgba(21, 26, 30, 0.88);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  }
+  .desktop-app-root .room-bookmark-title { color: #d6ba8e; }
+  .desktop-app-root .room-bookmark-bar button { color: #d5d9db; }
+}
+
+@media (min-width: 721px) and (max-width: 1040px) {
+  .app:has(.desktop-app-root) > button[aria-live="polite"] { left: 390px !important; }
+  .desktop-header { inset-inline: 14px; }
+  .desktop-toolbar .desktop-primary-rail { left: 12px; }
+  .desktop-app-root .customization-panel { left: 78px; width: min(286px, calc(100vw - 96px)); }
+  .desktop-toolbar .desktop-bottom-actions { right: 14px; bottom: 14px; }
+  .desktop-app-root > .desktop-ui-layer > .room-bookmark-bar { bottom: 14px; max-width: calc(100vw - 200px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (min-width: 721px) {
+    .desktop-app-root .customization-panel { animation: none; }
+    .desktop-app-root .desktop-toggle-track,
+    .desktop-app-root .desktop-toggle-track span { transition: none; }
+  }
 }

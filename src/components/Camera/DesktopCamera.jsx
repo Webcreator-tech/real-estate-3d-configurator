@@ -5,9 +5,10 @@ import * as THREE from "three";
 import { useCustomization } from "../../state/customization";
 import DesktopWalkthrough from "../Walkthrough/DesktopWalkthrough";
 import Orbit360 from "./Orbit360";
+import DesktopTopView from "./DesktopTopView";
 import { BOOKMARK_EVENT, CAMERA_BOOKMARKS } from "./cameraBookmarks";
 
-function DesktopOrbitOverview({ initialPose }) {
+function DesktopOrbitOverview({ initialPose, suspended }) {
   const { camera, gl } = useThree();
   const controlsRef = useRef(null);
   const flyToRef = useRef(null);
@@ -69,6 +70,10 @@ function DesktopOrbitOverview({ initialPose }) {
   }, [camera, gl]);
 
   useFrame(() => {
+    if (suspended) {
+      flyToRef.current = null;
+      return;
+    }
     const flight = flyToRef.current;
     const controls = controlsRef.current;
     if (!flight || !controls) return;
@@ -100,6 +105,7 @@ function DesktopOrbitOverview({ initialPose }) {
     <OrbitControls
       ref={controlsRef}
       makeDefault
+      enabled={!suspended}
       enableDamping
       dampingFactor={0.08}
       enablePan
@@ -113,7 +119,7 @@ function DesktopOrbitOverview({ initialPose }) {
   );
 }
 
-export default function DesktopCamera() {
+export default function DesktopCamera({ topView = false }) {
   const { mode, setMode } = useCustomization();
   const [handoffPose, setHandoffPose] = useState(null);
   const previousMode = useRef(mode);
@@ -127,18 +133,21 @@ export default function DesktopCamera() {
     previousMode.current = mode;
   }, [mode]);
 
-  if (mode === "walkthrough" || mode === "customization") {
-    return <DesktopWalkthrough />;
-  }
+  const handleOrbitInteraction = (pose) => {
+    setHandoffPose(pose);
+    setMode("orbit");
+  };
 
-  if (mode === "orbit360") {
-    const handleOrbitInteraction = (pose) => {
-      setHandoffPose(pose);
-      setMode("orbit");
-    };
-    return <Orbit360 onInteraction={handleOrbitInteraction} />;
-  }
-
-  // Orbit Overview
-  return <DesktopOrbitOverview initialPose={handoffPose} />;
+  return (
+    <>
+      {mode === "walkthrough" || mode === "customization" ? (
+        <DesktopWalkthrough suspended={topView} />
+      ) : mode === "orbit360" ? (
+        <Orbit360 suspended={topView} onInteraction={handleOrbitInteraction} />
+      ) : (
+        <DesktopOrbitOverview initialPose={handoffPose} suspended={topView} />
+      )}
+      {topView && <DesktopTopView />}
+    </>
+  );
 }

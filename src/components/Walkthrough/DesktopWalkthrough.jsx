@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useCustomization } from "../../state/customization";
 import { clickArbiter } from "../../utils/clickArbiter";
 
-export default function DesktopWalkthrough() {
+export default function DesktopWalkthrough({ suspended = false }) {
   const { camera, gl } = useThree();
   const { mode, activePanel, resetModalOpen } = useCustomization();
 
@@ -55,12 +55,12 @@ export default function DesktopWalkthrough() {
 
   // Automatically release pointer lock when a panel or modal is open
   useEffect(() => {
-    if (activePanel || resetModalOpen) {
+    if (activePanel || resetModalOpen || suspended) {
       if (document.pointerLockElement === gl.domElement) {
         document.exitPointerLock?.();
       }
     }
-  }, [activePanel, resetModalOpen, gl]);
+  }, [activePanel, resetModalOpen, gl, suspended]);
 
   // Keep browser pinch zoom from taking over gestures started on the 3D view.
   // Ordinary wheel input and all gestures on the surrounding UI remain native.
@@ -94,6 +94,7 @@ export default function DesktopWalkthrough() {
 
   // Pointer lock & mouse event listeners
   useEffect(() => {
+    if (suspended) return undefined;
     const canvas = gl.domElement;
 
     const handlePointerLockChange = () => {
@@ -157,10 +158,11 @@ export default function DesktopWalkthrough() {
       if (document.pointerLockElement === canvas) {
         document.exitPointerLock?.();
       }
-    };  }, [gl, activePanel, resetModalOpen]);
+    };  }, [gl, activePanel, resetModalOpen, suspended]);
 
   // Keyboard event listeners
   useEffect(() => {
+    if (suspended) return undefined;
     const keys = keysPressed.current;
 
     const handleKeyDown = (e) => {
@@ -207,10 +209,11 @@ export default function DesktopWalkthrough() {
         keys[k] = false;
       });
     };
-  }, []);
+  }, [suspended]);
 
   // Frame loop for movement update
   useFrame((_, delta) => {
+    if (suspended) return;
     const dt = Math.min(delta, 0.1);
     const speed = 3.6; // Walking speed m/s
 

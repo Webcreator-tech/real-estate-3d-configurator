@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect, useRef } from "react";
+import React, { useMemo, useEffect, useRef, useState, useLayoutEffect, useCallback } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
@@ -6,20 +6,111 @@ import { useCustomization } from "../../state/customization";
 import { getFloorMaterialTextures } from "./floorMaterials";
 import { TAP_THRESHOLD } from "../Walkthrough/mobileInput";
 import { clickArbiter } from "../../utils/clickArbiter";
+import { getModelBounds, getWallGeometry, isFurniturePlacementClear, resolveFurnitureMove } from "./topViewPlacement";
+
+function TopViewFootprint({ bounds, blocked }) {
+  const width = bounds.max.x - bounds.min.x;
+  const depth = bounds.max.z - bounds.min.z;
+  const x = (bounds.min.x + bounds.max.x) / 2;
+  const z = (bounds.min.z + bounds.max.z) / 2;
+  const color = blocked ? "#ff796d" : "#42d3ff";
+  return (
+    <group position={[x, 0.035, z]}>
+      {[[0, -depth / 2, width, 0.025], [0, depth / 2, width, 0.025],
+        [-width / 2, 0, 0.025, depth], [width / 2, 0, 0.025, depth]].map(([dx, dz, w, d], i) => (
+        <mesh key={i} position={[dx, 0, dz]} renderOrder={10} raycast={() => null}>
+          <boxGeometry args={[w, 0.008, d]} />
+          <meshBasicMaterial color={color} depthTest={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
 
 /**
  * Procedural 3D Furniture Items
  * Provides clean, lightweight, realistic placeholders until custom GLTF assets are supplied.
  */
-function FurnitureItem({ item, isSelected, onSelect, onActivity }) {
+function FurnitureItem({ item, isSelected, onSelect, onActivity, topView, registerBounds, resolveMove, onMove, onDragChange }) {
+  const { gl } = useThree();
   const { position, rotation, scale, color, type } = item;
 
   const pointerStart = useRef({ x: 0, y: 0 });
   const dragged = useRef(false);
+  const groupRef = useRef(null);
+  const modelRef = useRef(null);
+  const drag = useRef(null);
+  const [bounds, setBounds] = useState(null);
+  const [blocked, setBlocked] = useState(false);
+
+  useLayoutEffect(() => {
+    if (!topView) return undefined;
+    const next = getModelBounds(modelRef.current);
+    setBounds(next);
+    registerBounds(item.id, next);
+    return () => registerBounds(item.id, null);
+  }, [topView, item.id, type, registerBounds]);
+
+  const finishDrag = useCallback(() => {
+    const current = drag.current;
+    if (!current) return;
+    drag.current = null;
+    onDragChange(false);
+    if (current.moved) onMove(item.id, { position: current.last });
+    setBlocked(false);
+  }, [item.id, onMove, onDragChange]);
+
+  useLayoutEffect(() => {
+    if (!topView) return undefined;
+    const canvas = gl.domElement;
+    const cancel = (event) => {
+      if (drag.current?.pointerId === event.pointerId) finishDrag();
+    };
+    const blur = () => {
+      const id = drag.current?.pointerId;
+      if (id !== undefined && canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+      finishDrag();
+    };
+    canvas.addEventListener("pointercancel", cancel);
+    canvas.addEventListener("lostpointercapture", cancel);
+    window.addEventListener("blur", blur);
+    return () => {
+      canvas.removeEventListener("pointercancel", cancel);
+      canvas.removeEventListener("lostpointercapture", cancel);
+      window.removeEventListener("blur", blur);
+    };
+  }, [topView, gl, finishDrag]);
+
+  useLayoutEffect(() => {
+    if (!topView) return undefined;
+    return () => {
+      const pointerId = drag.current?.pointerId;
+      if (pointerId !== undefined && gl.domElement.hasPointerCapture(pointerId)) gl.domElement.releasePointerCapture(pointerId);
+      if (drag.current?.moved) onMove(item.id, { position: drag.current.last });
+      drag.current = null;
+      onDragChange(false);
+    };
+  }, [topView, gl, item.id, onMove, onDragChange]);
 
   const handlePointerDown = (e) => {
+    if (topView && e.button !== 0) return;
     e.stopPropagation();
     onActivity?.();
+
+    if (topView) {
+      const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -item.position[1]);
+      const hit = e.ray.intersectPlane(plane, new THREE.Vector3());
+      if (!hit) return;
+      drag.current = {
+        plane, pointerId: e.pointerId, moved: false, last: [...item.position],
+        startX: e.clientX, startY: e.clientY,
+        offsetX: item.position[0] - hit.x, offsetZ: item.position[2] - hit.z,
+      };
+      e.target.setPointerCapture(e.pointerId);
+      onDragChange(true);
+      onSelect(item.id);
+      return;
+    }
 
     pointerStart.current = {
       x: e.clientX,
@@ -30,6 +121,22 @@ function FurnitureItem({ item, isSelected, onSelect, onActivity }) {
   };
 
   const handlePointerMove = (e) => {
+    if (topView) {
+      const current = drag.current;
+      if (!current || current.pointerId !== e.pointerId) return;
+      e.stopPropagation();
+      onActivity?.();
+      if (!current.moved && Math.hypot(e.clientX - current.startX, e.clientY - current.startY) < TAP_THRESHOLD) return;
+      const hit = e.ray.intersectPlane(current.plane, new THREE.Vector3());
+      if (!hit) return;
+      current.moved = true;
+      const desired = [hit.x + current.offsetX, item.position[1], hit.z + current.offsetZ];
+      const next = resolveMove({ ...item, position: current.last }, desired);
+      current.last = next;
+      groupRef.current?.position.set(...next);
+      setBlocked(Math.hypot(next[0] - desired[0], next[2] - desired[2]) > 0.04);
+      return;
+    }
     const dx = e.clientX - pointerStart.current.x;
     const dy = e.clientY - pointerStart.current.y;
 
@@ -41,6 +148,7 @@ function FurnitureItem({ item, isSelected, onSelect, onActivity }) {
   const handleClick = (e) => {
     e.stopPropagation();
     onActivity?.();
+    if (topView) return;
 
     // A camera-look drag must never select furniture.
     if (dragged.current) return;
@@ -51,15 +159,24 @@ function FurnitureItem({ item, isSelected, onSelect, onActivity }) {
 
   return (
     <group
+      ref={groupRef}
       position={position}
       rotation={rotation}
       scale={scale}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
+      onPointerUp={topView ? (e) => {
+        if (!drag.current || drag.current.pointerId !== e.pointerId) return;
+        e.stopPropagation();
+        onActivity?.();
+        finishDrag();
+        if (e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
+      } : undefined}
       onClick={handleClick}
     >
       {/* Selection Highlight Ring */}
-      {isSelected && (
+      {isSelected && topView && bounds && <TopViewFootprint bounds={bounds} blocked={blocked} />}
+      {isSelected && !topView && (
         <mesh
           position={[0, 0.02, 0]}
           rotation={[-Math.PI / 2, 0, 0]}
@@ -74,6 +191,7 @@ function FurnitureItem({ item, isSelected, onSelect, onActivity }) {
         </mesh>
       )}
 
+      <group ref={modelRef}>
       {type === "sofa" && (
         <group>
           <mesh position={[0, 0.25, 0]} castShadow receiveShadow>
@@ -457,6 +575,7 @@ function FurnitureItem({ item, isSelected, onSelect, onActivity }) {
           })}
         </group>
       )}
+      </group>
     </group>
   );
 }
@@ -467,7 +586,7 @@ function FurnitureItem({ item, isSelected, onSelect, onActivity }) {
  * Loads /models/flat.glb, prepares individual wall materials,
  * and applies shared customization.
  */
-export default function Flat() {
+export default function Flat({ topView = false, placementRef }) {
   const { scene } = useGLTF("/models/flat.glb");
   const { gl } = useThree();
 
@@ -480,6 +599,7 @@ export default function Flat() {
     furniture,
     selectedFurnitureId,
     selectFurniture,
+    updateFurniture,
     ceilingVisible,
   } = useCustomization();
   const pendingMaterialDisposal = useRef(null);
@@ -524,6 +644,27 @@ export default function Flat() {
       originalMaterials: origMap,
     };
   }, [scene]);
+
+  const modelBounds = useRef(new Map());
+  const furnitureDragRef = useRef(false);
+  const onDragChange = useCallback((dragging) => { furnitureDragRef.current = dragging; }, []);
+  const wallGeometry = useMemo(() => topView ? getWallGeometry(clonedScene) : null, [topView, clonedScene]);
+  const registerBounds = useCallback((id, bounds) => {
+    if (bounds) modelBounds.current.set(id, bounds);
+    else modelBounds.current.delete(id);
+  }, []);
+  const resolveMove = useCallback((item, desired) => (
+    resolveFurnitureMove(item, desired, modelBounds.current.get(item.id), wallGeometry)
+  ), [wallGeometry]);
+
+  useLayoutEffect(() => {
+    if (!placementRef || !topView) return undefined;
+    placementRef.current = {
+      resolveMove,
+      canPlace: (item) => isFurniturePlacementClear(item, modelBounds.current.get(item.id), wallGeometry),
+    };
+    return () => { placementRef.current = null; };
+  }, [placementRef, topView, resolveMove, wallGeometry]);
 
   // Safely dispose cloned materials when clonedScene is discarded or component unmounts.
   // Never disposes shared GLTF assets cached by useGLTF / Drei.
@@ -705,14 +846,15 @@ export default function Flat() {
   }, [selectedWall, clonedScene]);
 
   // Apply ceiling visibility.
-  useEffect(() => {
-    clonedScene.traverse((child) => {
-      // The ceiling mesh is named "Ceiling_Main" in the GLB node graph.
-      if (child.name === "Ceiling_Main") {
-        child.visible = ceilingVisible;
-      }
-    });
-  }, [clonedScene, ceilingVisible]);
+  useLayoutEffect(() => {
+    const ceiling = clonedScene.getObjectByName("Ceiling_Main");
+    if (!ceiling) return undefined;
+    const raycast = ceiling.raycast;
+    ceiling.visible = ceilingVisible && !topView;
+    // Three's raycaster can still hit invisible meshes. Keep the plan editable.
+    if (!ceiling.visible) ceiling.raycast = () => {};
+    return () => { ceiling.raycast = raycast; };
+  }, [clonedScene, ceilingVisible, topView]);
 
   // ------------------------------------------------------------
   // SELECTION & TAP / DRAG DISCRIMINATION
@@ -745,6 +887,8 @@ export default function Flat() {
   };
 
   const handlePointerDown = (e) => {
+    if (topView && e.button !== 0) return;
+    if (topView && furnitureDragRef.current) return;
     r3fHandledRef.current = true;
     wallPointerMoved.current = false;
 
@@ -772,6 +916,8 @@ export default function Flat() {
   };
 
   const handlePointerUp = (e) => {
+    if (topView && e.button !== 0) return;
+    if (topView && furnitureDragRef.current) return;
     r3fHandledRef.current = true;
 
     if (wallPointerMoved.current) {
@@ -862,6 +1008,11 @@ export default function Flat() {
             selectedFurnitureId === item.id
           }
           onSelect={selectFurniture}
+          topView={topView}
+          registerBounds={registerBounds}
+          resolveMove={resolveMove}
+          onMove={updateFurniture}
+          onDragChange={onDragChange}
           onActivity={() => {
             r3fHandledRef.current = true;
           }}
