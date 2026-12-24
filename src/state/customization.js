@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useMemo } from "react";
 import { compressSync, decompressSync, strFromU8, strToU8 } from "fflate";
+import { findFurniturePlacement } from "./furniturePlacement";
 
 export const WALL_COLORS_PALETTE = [
   { name: "Warm White", hex: "#F5F2EB", roughness: 0.85, metalness: 0.0 },
@@ -12,6 +13,16 @@ export const WALL_COLORS_PALETTE = [
   { name: "Midnight Accent", hex: "#2B3A42", roughness: 0.7, metalness: 0.05 },
   { name: "Modern Charcoal", hex: "#3A3D40", roughness: 0.75, metalness: 0.05 },
   { name: "Earthy Clay", hex: "#B88E74", roughness: 0.8, metalness: 0.0 },
+  { name: "Pearl Ivory", hex: "#F1E8D6", roughness: 0.84, metalness: 0 },
+  { name: "Sandstone", hex: "#D4BE9F", roughness: 0.88, metalness: 0 },
+  { name: "Cashmere", hex: "#C7B5A4", roughness: 0.84, metalness: 0 },
+  { name: "Dusty Rose", hex: "#C99591", roughness: 0.83, metalness: 0 },
+  { name: "Olive Grove", hex: "#899475", roughness: 0.86, metalness: 0 },
+  { name: "Deep Teal", hex: "#38666A", roughness: 0.78, metalness: 0 },
+  { name: "Slate Blue", hex: "#71879A", roughness: 0.82, metalness: 0 },
+  { name: "Muted Plum", hex: "#846C80", roughness: 0.82, metalness: 0 },
+  { name: "Warm Umber", hex: "#795A49", roughness: 0.85, metalness: 0 },
+  { name: "Mist Grey", hex: "#D5D8D5", roughness: 0.85, metalness: 0 },
 ];
 
 export const LIGHTING_PRESETS = {
@@ -56,6 +67,12 @@ export const LIGHTING_PRESETS = {
   },
 };
 
+// Positions are relative to the recommended room. Dimensions are in metres.
+function furnishing(type, name, category, room, dimensions, color, anchor, yaw = 0, switchable = false) {
+  return { type, name, category, room, defaultDimensions: dimensions, defaultScale: [1, 1, 1],
+    defaultColor: color, anchor, yaw, switchable };
+}
+
 export const FURNITURE_CATALOG = [
   {
     type: "sofa",
@@ -64,6 +81,7 @@ export const FURNITURE_CATALOG = [
     defaultScale: [1, 1, 1],
     defaultColor: "#4A5568",
     category: "Living Room",
+    room: "living", anchor: [0.5, 0.1],
   },
   {
     type: "dining_table",
@@ -72,6 +90,7 @@ export const FURNITURE_CATALOG = [
     defaultScale: [1, 1, 1],
     defaultColor: "#8D6E63",
     category: "Dining",
+    room: "kitchen", anchor: [0.5, 0.7], footprint: [1.7, 1.75],
   },
   {
     type: "bed",
@@ -80,6 +99,7 @@ export const FURNITURE_CATALOG = [
     defaultScale: [1, 1, 1],
     defaultColor: "#E2E8F0",
     category: "Bedroom",
+    room: "bedroom", anchor: [0.5, 0.12], footprint: [1.9, 2.12],
   },
   {
     type: "coffee_table",
@@ -88,6 +108,7 @@ export const FURNITURE_CATALOG = [
     defaultScale: [1, 1, 1],
     defaultColor: "#2D3748",
     category: "Living Room",
+    room: "living", anchor: [0.5, 0.43],
   },
   {
     type: "armchair",
@@ -96,6 +117,7 @@ export const FURNITURE_CATALOG = [
     defaultScale: [1, 1, 1],
     defaultColor: "#D69E2E",
     category: "Living Room",
+    room: "living", anchor: [0.85, 0.48],
   },
   {
     type: "indoor_plant",
@@ -104,7 +126,29 @@ export const FURNITURE_CATALOG = [
     defaultScale: [1, 1, 1],
     defaultColor: "#38A169",
     category: "Decor",
+    room: "living", anchor: [0.95, 0.9],
   },
+  furnishing("sectional_sofa", "Lounge Sectional", "Living Room", "living", [2.5, 0.85, 1.5], "#A99A83", [0.45, 0.1]),
+  furnishing("side_table", "Accent Side Table", "Living Room", "living", [0.5, 0.52, 0.5], "#946B4D", [0.1, 0.2]),
+  furnishing("media_console", "Media Console", "Living Room", "living", [1.65, 0.52, 0.45], "#815D43", [0.5, 0.95], Math.PI),
+  furnishing("television", "TV & Media Unit", "Electronics", "living", [1.35, 1.45, 0.45], "#252A30", [0.5, 0.9], Math.PI, true),
+  furnishing("speaker", "Floor Speaker", "Electronics", "living", [0.3, 0.9, 0.3], "#353438", [0.9, 0.9], 0, true),
+  furnishing("floor_lamp", "Arc Floor Lamp", "Lighting", "living", [0.8, 1.85, 0.5], "#B89459", [0.08, 0.3], 0, true),
+  furnishing("bookshelf", "Open Bookshelf", "Storage", "living", [1.05, 1.8, 0.35], "#956F50", [0.1, 0.7]),
+  furnishing("rug", "Woven Area Rug", "Decor", "living", [1.7, 0.025, 1.25], "#B8A58F", [0.5, 0.55]),
+  furnishing("nightstand", "Bedside Cabinet", "Bedroom", "bedroom", [0.48, 0.55, 0.42], "#9B7456", [0.15, 0.12]),
+  furnishing("wardrobe", "Wardrobe", "Bedroom", "bedroom", [1.65, 1.95, 0.55], "#B49172", [0.5, 0.95], Math.PI),
+  furnishing("dresser", "Three Drawer Dresser", "Bedroom", "bedroom", [1.05, 0.85, 0.42], "#A17B60", [0.9, 0.6], -Math.PI / 2),
+  furnishing("desk", "Writing Desk", "Bedroom", "bedroom", [1.15, 0.76, 0.55], "#AF865F", [0.1, 0.7], Math.PI / 2),
+  furnishing("bedside_lamp", "Bedside Lamp & Table", "Lighting", "bedroom", [0.45, 1.18, 0.42], "#D7B98B", [0.85, 0.15], 0, true),
+  furnishing("dining_chair", "Dining Chair", "Dining", "kitchen", [0.46, 0.95, 0.46], "#A9805D", [0.8, 0.65]),
+  furnishing("kitchen_counter", "Kitchen Cabinet", "Kitchen", "kitchen", [1.5, 0.9, 0.6], "#C4AD94", [0.05, 0.2], Math.PI / 2),
+  furnishing("refrigerator", "Tall Refrigerator", "Electronics", "kitchen", [0.65, 1.85, 0.65], "#A5ACAE", [0.08, 0.05]),
+  furnishing("range", "Oven & Cooktop", "Electronics", "kitchen", [0.62, 0.9, 0.6], "#868D90", [0.05, 0.5], Math.PI / 2, true),
+  furnishing("dishwasher", "Dishwasher", "Electronics", "kitchen", [0.6, 0.86, 0.6], "#A5ACAE", [0.05, 0.8], Math.PI / 2, true),
+  furnishing("washing_machine", "Front Load Washer", "Electronics", "bathroom", [0.62, 0.88, 0.6], "#E4E4DF", [0.15, 0.15], 0, true),
+  furnishing("bathroom_vanity", "Stone Basin Vanity", "Bathroom", "bathroom", [0.9, 1.02, 0.48], "#A88A70", [0.1, 0.55], Math.PI / 2),
+  furnishing("utility_shelf", "Linen Shelving", "Storage", "bathroom", [0.95, 1.65, 0.35], "#AE8D70", [0.5, 0.9], Math.PI),
 ];
 
 export const FLOOR_FINISHES = [
@@ -118,6 +162,11 @@ export const FLOOR_FINISHES = [
   { id: "walnut-herringbone", name: "Dark Walnut Herringbone", swatch: "repeating-conic-gradient(#4d3328 0% 25%, #684638 0% 50%) 0 / 14px 14px" },
   { id: "terrazzo", name: "Modern Terrazzo", swatch: "radial-gradient(circle at 20% 28%, #928a7f 0 2px, transparent 2.5px), radial-gradient(circle at 68% 70%, #b1a184 0 2px, transparent 2.5px), #e8e4dc" },
   { id: "microcement", name: "Polished Microcement", swatch: "linear-gradient(140deg, #aaa9a5, #c4c2bd 48%, #9e9d99)" },
+  { id: "honed-travertine", name: "Honed Travertine", swatch: "linear-gradient(155deg, #d5bf9d, #ead9bd 44%, #c7ae8c 48%, #e5d2b2 54%, #d5bf9d)" },
+  { id: "smoked-oak", name: "Smoked Oak", swatch: "repeating-linear-gradient(90deg, #765b46 0 9px, #856952 9px 18px, #594537 18px 19px)" },
+  { id: "pale-ash", name: "Nordic Ash", swatch: "repeating-linear-gradient(90deg, #ddc7a1 0 9px, #e8d6b6 9px 18px, #bdab8a 18px 19px)" },
+  { id: "basalt-tile", name: "Basalt Stone Tile", swatch: "linear-gradient(90deg, transparent 48%, #656763 50%, transparent 52%), linear-gradient(0deg, #777a77 48%, #565957 50%, #777a77 52%)" },
+  { id: "ivory-terrazzo", name: "Ivory Terrazzo", swatch: "radial-gradient(circle at 20% 28%, #a99b86 0 2px, transparent 2.5px), radial-gradient(circle at 68% 70%, #c3a77d 0 2px, transparent 2.5px), #f2e9d8" },
 ];
 
 const SHARE_CONFIG_VERSION = 1;
@@ -368,35 +417,27 @@ export function CustomizationProvider({ children, initialMode = "walkthrough" })
   // Furniture actions
   const addFurniture = useCallback((type, customPos = null) => {
     const catalogItem = FURNITURE_CATALOG.find((item) => item.type === type) || FURNITURE_CATALOG[0];
+    if (furniture.length >= 100) return null;
+    const placement = customPos
+      ? { position: customPos, rotation: [0, 0, 0] }
+      : findFurniturePlacement(catalogItem, furniture, FURNITURE_CATALOG);
+    if (!placement) return null;
     const newItemId = "furn_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-
-    setFurniture((prev) => {
-      const index = prev.length;
-      // Deterministic layout offset inside the living area
-      const defaultPosition = customPos || [
-        1.2 + (index % 3) * 0.7 - 0.7,
-        0,
-        1.2 + Math.floor(index / 3) * 0.7 - 0.7,
-      ];
-
-      const newItem = {
-        id: newItemId,
-        type: catalogItem.type,
-        name: catalogItem.name,
-        position: defaultPosition,
-        rotation: [0, 0, 0],
-        scale: [...catalogItem.defaultScale],
-        color: catalogItem.defaultColor,
-      };
-
-      return [...prev, newItem];
-    });
+    const newItem = {
+      id: newItemId,
+      type: catalogItem.type,
+      name: catalogItem.name,
+      ...placement,
+      scale: [...catalogItem.defaultScale],
+      color: catalogItem.defaultColor,
+    };
+    setFurniture((prev) => [...prev, newItem]);
 
     setSelectedFurnitureId(newItemId);
     setSelectedWall(null);
     setActivePanel("furniture");
     return newItemId;
-  }, []);
+  }, [furniture]);
 
   const selectFurniture = useCallback((id) => {
     setSelectedFurnitureId(id);
@@ -424,6 +465,10 @@ export function CustomizationProvider({ children, initialMode = "walkthrough" })
   const removeFurniture = useCallback((id) => {
     setFurniture((prev) => prev.filter((item) => item.id !== id));
     setSelectedFurnitureId((prev) => (prev === id ? null : prev));
+  }, []);
+
+  const setFurnitureItems = useCallback((items) => {
+    setFurniture(Array.isArray(items) ? items : []);
   }, []);
 
   // Reset customization (Does NOT reset mode)
@@ -494,6 +539,7 @@ export function CustomizationProvider({ children, initialMode = "walkthrough" })
     selectFurniture,
     updateFurniture,
     removeFurniture,
+    setFurnitureItems,
 
     // Lighting
     lightingPreset,

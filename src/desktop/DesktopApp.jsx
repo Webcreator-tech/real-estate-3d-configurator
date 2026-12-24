@@ -12,7 +12,8 @@ import LightingPanel from "../components/Lighting/LightingPanel";
 import ResetCustomization from "../components/Customization/ResetCustomization";
 import RoomBookmarkBar from "../components/Camera/RoomBookmarkBar";
 import ShareLinkButton from "../components/Share/ShareLinkButton";
-import DesktopIntroTour from "./DesktopIntroTour";
+import DesktopIntroVideo from "./DesktopIntroVideo";
+import TourCaptureDirector, { TourCaptureOverlay } from "./TourCaptureDirector";
 import "./DesktopApp.css";
 import "./DesktopControls.css";
 
@@ -23,8 +24,14 @@ const DESKTOP_PANELS = [
   ["lighting", LightingPanel],
 ];
 
+function isCaptureMode() {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("capture") === "1";
+}
+
 function shouldPlayIntro() {
   if (typeof window === "undefined") return false;
+  if (isCaptureMode()) return false;
   const hasSharedConfig = new URLSearchParams(window.location.search).has("config");
   const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   return !hasSharedConfig && !prefersReducedMotion;
@@ -32,6 +39,8 @@ function shouldPlayIntro() {
 
 export default function DesktopApp() {
   const { mode, setMode, activePanel, setActivePanel } = useCustomization();
+  const [captureMode] = useState(isCaptureMode);
+  const [captureOverlay, setCaptureOverlay] = useState(null);
   const [introActive, setIntroActive] = useState(shouldPlayIntro);
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const [topView, setTopView] = useState(false);
@@ -56,21 +65,33 @@ export default function DesktopApp() {
       {/* 3D Canvas Scene */}
       <div className="desktop-canvas-container">
         <Canvas
+          frameloop={introActive ? "demand" : "always"}
           camera={{
             position: mode === "walkthrough" ? [2.4, 1.6, 7.2] : [10, 8, 10],
             fov: mode === "walkthrough" ? 60 : 45,
           }}
           shadows
-          gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+          gl={{
+            antialias: true,
+            alpha: false,
+            powerPreference: "high-performance",
+            preserveDrawingBuffer: captureMode,
+          }}
         >
           <SceneLighting />
           <Flat topView={topView} placementRef={placementRef} />
-          <DesktopCamera topView={topView} />
-          {introActive && <DesktopIntroTour onFinish={() => setIntroActive(false)} />}
+          {!captureMode && <DesktopCamera topView={topView} />}
+          {captureMode && (
+            <TourCaptureDirector
+              setFeaturesOpen={setFeaturesOpen}
+              setTopView={setTopView}
+              onOverlayUpdate={setCaptureOverlay}
+            />
+          )}
         </Canvas>
       </div>
 
-      <div className={`desktop-ui-layer${introActive ? " is-intro-hidden" : ""}`} aria-hidden={introActive} inert={introActive}>
+      <div className="desktop-ui-layer" aria-hidden={introActive} inert={introActive}>
       {/* Desktop Header */}
       <header className="desktop-header">
         <div className="desktop-brand-group">
@@ -153,17 +174,8 @@ export default function DesktopApp() {
       <ResetCustomization />
       </div>
 
-      {introActive && (
-        <div className="desktop-intro-overlay" aria-label="Property introduction tour">
-          <div className="desktop-intro-title">
-            <span>PRIVATE INTERACTIVE TOUR</span>
-            <h1>Step inside what’s next.</h1>
-          </div>
-          <button className="desktop-intro-skip" type="button" onClick={() => window.dispatchEvent(new Event("desktop-intro-skip"))}>
-            Skip Tour
-          </button>
-        </div>
-      )}
+      {introActive && <DesktopIntroVideo onFinish={() => setIntroActive(false)} />}
+      {captureMode && <TourCaptureOverlay state={captureOverlay} />}
     </div>
   );
 }

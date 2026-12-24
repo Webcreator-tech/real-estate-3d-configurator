@@ -1,0 +1,53 @@
+.catalog-room-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 9px;
+}
+
+.catalog-room-filters button,
+.catalog-power-btn {
+  color: inherit;
+  background: rgba(128, 142, 152, 0.12);
+  border: 1px solid rgba(128, 142, 152, 0.35);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.catalog-room-filters button.is-active,
+.catalog-power-btn[aria-pressed="true"] {
+  color: #f3dfb9;
+  background: rgba(200, 169, 126, 0.2);
+  border-color: #c8a97e;
+}
+
+.catalog-room-label {
+  display: block;
+  font-size: 10px;
+  opacity: 0.75;
+  margin-bottom: 5px;
+}
+
+.catalog-placement-notice {
+  font-size: 11px;
+  color: #e9bc83;
+  margin: 4px 0 8px;
+}
+
+.catalog-custom-color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 11px;
+}
+
+.catalog-custom-color input {
+  width: 28px;
+  height: 24px;
+  padding: 1px;
+  cursor: pointer;
+}

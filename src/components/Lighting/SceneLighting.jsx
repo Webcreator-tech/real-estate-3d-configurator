@@ -487,7 +487,7 @@ export default function SceneLighting() {
         placements={roofPlacements}
       />
 
-      <Environment preset={currentLighting.environmentPreset || "city"} environmentIntensity={0.35} />
+      <Environment preset={typeof window !== "undefined" && new URLSearchParams(window.location.search).get("capture") === "1" ? "city" : (currentLighting.environmentPreset || "city")} environmentIntensity={0.35} />
     </>
   );
 }

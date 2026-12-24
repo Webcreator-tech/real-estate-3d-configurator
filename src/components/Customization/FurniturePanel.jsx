@@ -3,6 +3,8 @@ import {
   useCustomization,
   FURNITURE_CATALOG,
 } from "../../state/customization";
+import { FURNITURE_ROOMS } from "../../state/furniturePlacement";
+import "./FurnitureCatalog.css";
 
 const FURNITURE_FABRIC_COLORS = [
   { name: "Slate Grey", hex: "#4A5568" },
@@ -11,6 +13,12 @@ const FURNITURE_FABRIC_COLORS = [
   { name: "Forest Velvet", hex: "#2E7D32" },
   { name: "Mustard Accent", hex: "#D69E2E" },
   { name: "Midnight Charcoal", hex: "#1A202C" },
+  { name: "Warm Walnut", hex: "#78543B" },
+  { name: "Natural Oak", hex: "#BC956D" },
+  { name: "Sage Linen", hex: "#899475" },
+  { name: "Ocean Teal", hex: "#38666A" },
+  { name: "Dusty Rose", hex: "#C99591" },
+  { name: "Soft Ivory", hex: "#F1E8D6" },
 ];
 
 export default function FurniturePanel({ onClose, topView = false, resolvePosition, canPlace }) {
@@ -27,6 +35,7 @@ export default function FurniturePanel({ onClose, topView = false, resolvePositi
   const [activeTab, setActiveTab] = useState(selectedFurniture ? "edit" : "add");
   const [prevSelectedId, setPrevSelectedId] = useState(selectedFurnitureId);
   const [placementNotice, setPlacementNotice] = useState("");
+  const [roomFilter, setRoomFilter] = useState("all");
 
   // Synchronize active tab during render when selection changes
   if (prevSelectedId !== selectedFurnitureId) {
@@ -40,7 +49,14 @@ export default function FurniturePanel({ onClose, topView = false, resolvePositi
   }
 
   const handleAddItem = (type) => {
-    addFurniture(type);
+    const id = addFurniture(type);
+    if (!id) {
+      const item = FURNITURE_CATALOG.find((entry) => entry.type === type);
+      setPlacementNotice(furniture.length >= 100 ? "The 100 item limit has been reached."
+        : `No clear space in ${FURNITURE_ROOMS[item.room].name}. Move or remove an item first.`);
+      return;
+    }
+    setPlacementNotice("");
     setActiveTab("edit");
   };
 
@@ -117,12 +133,23 @@ export default function FurniturePanel({ onClose, topView = false, resolvePositi
       {/* Tab 1: Catalog of Items */}
       {activeTab === "add" && (
         <div className="furniture-catalog-scroll">
+          <div className="catalog-room-filters" aria-label="Browse by recommended room">
+            {[["all", "All"], ...Object.entries(FURNITURE_ROOMS).map(([id, room]) => [id, room.name])].map(([id, name]) => (
+              <button key={id} type="button" aria-pressed={roomFilter === id}
+                className={roomFilter === id ? "is-active" : ""}
+                onClick={() => { setRoomFilter(id); setPlacementNotice(""); }}>
+                {name}
+              </button>
+            ))}
+          </div>
+          {placementNotice && <p className="catalog-placement-notice" role="status">{placementNotice}</p>}
           <div className="furniture-catalog-grid">
-            {FURNITURE_CATALOG.map((item) => (
+            {FURNITURE_CATALOG.filter((item) => roomFilter === "all" || item.room === roomFilter).map((item) => (
               <div key={item.type} className="furniture-catalog-card">
                 <div className="card-info">
                   <span className="card-category">{item.category}</span>
                   <span className="card-title">{item.name}</span>
+                  <span className="catalog-room-label">{FURNITURE_ROOMS[item.room].name}</span>
                 </div>
                 <button
                   className="card-add-btn"
@@ -135,11 +162,7 @@ export default function FurniturePanel({ onClose, topView = false, resolvePositi
           </div>
 
           <div className="catalog-status-note">
-            <span className="info-icon">ℹ️</span>
-            <span>
-              Configured with procedural 3D furniture scaffolding. Custom GLTF models
-              can be dropped into catalog.
-            </span>
+            Items are placed in their recommended room. Use Top View or the position controls to move them.
           </div>
         </div>
       )}
@@ -250,7 +273,8 @@ export default function FurniturePanel({ onClose, topView = false, resolvePositi
           <div className="control-row-group">
             <span className="control-label">Material & Color</span>
             <div className="furniture-color-row">
-              {FURNITURE_FABRIC_COLORS.map((col) => {
+              {[{ name: "Original Color", hex: FURNITURE_CATALOG.find((entry) => entry.type === selectedFurniture.type)?.defaultColor },
+                ...FURNITURE_FABRIC_COLORS].filter((col) => col.hex).map((col) => {
                 const isCurrent =
                   selectedFurniture.color?.toLowerCase() === col.hex.toLowerCase();
                 return (
@@ -260,11 +284,32 @@ export default function FurniturePanel({ onClose, topView = false, resolvePositi
                     style={{ backgroundColor: col.hex }}
                     onClick={() => handleColorChange(col.hex)}
                     title={col.name}
+                    aria-label={col.name}
+                    aria-pressed={isCurrent}
                   />
                 );
               })}
             </div>
+            <label className="catalog-custom-color">
+              Custom color
+              <input type="color" aria-label="Custom furniture color"
+                value={/^#[0-9a-f]{6}$/i.test(selectedFurniture.color) ? selectedFurniture.color : "#ffffff"}
+                onChange={(event) => handleColorChange(event.target.value)} />
+            </label>
           </div>
+
+          {FURNITURE_CATALOG.find((entry) => entry.type === selectedFurniture.type)?.switchable && (
+            <div className="control-row-group">
+              <span className="control-label">Device Power</span>
+              <button type="button" className="catalog-power-btn"
+                aria-pressed={selectedFurniture.options?.powerOn !== false}
+                onClick={() => updateFurniture(selectedFurniture.id, {
+                  options: { ...selectedFurniture.options, powerOn: selectedFurniture.options?.powerOn === false },
+                })}>
+                {selectedFurniture.options?.powerOn === false ? "Off" : "On"}
+              </button>
+            </div>
+          )}
 
           {/* Delete Action */}
           <div className="panel-footer-actions">

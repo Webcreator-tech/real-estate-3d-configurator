@@ -4,9 +4,12 @@ import { useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { useCustomization } from "../../state/customization";
 import { getFloorMaterialTextures } from "./floorMaterials";
+import ExtendedFurniture from "./ExtendedFurniture";
 import { TAP_THRESHOLD } from "../Walkthrough/mobileInput";
 import { clickArbiter } from "../../utils/clickArbiter";
 import { getModelBounds, getWallGeometry, isFurniturePlacementClear, resolveFurnitureMove } from "./topViewPlacement";
+
+const ORIGINAL_FURNITURE = new Set(["sofa", "dining_table", "bed", "coffee_table", "armchair", "indoor_plant"]);
 
 function TopViewFootprint({ bounds, blocked }) {
   const width = bounds.max.x - bounds.min.x;
@@ -192,6 +195,7 @@ function FurnitureItem({ item, isSelected, onSelect, onActivity, topView, regist
       )}
 
       <group ref={modelRef}>
+      {!ORIGINAL_FURNITURE.has(type) && <ExtendedFurniture type={type} color={color} options={item.options} />}
       {type === "sofa" && (
         <group>
           <mesh position={[0, 0.25, 0]} castShadow receiveShadow>
@@ -796,9 +800,13 @@ export default function Flat({ topView = false, placementRef }) {
       selectedMaterial.bumpScale = maps.bumpScale * 0.12;
     }
 
-    selectedMaterial.roughness = Math.max(selectedMaterial.roughness ?? 0, 0.85);
-    selectedMaterial.metalness = 0;
-    selectedMaterial.envMapIntensity = 0.08;
+    if (maps) {
+      selectedMaterial.envMapIntensity = Math.min(maps.environmentIntensity, 0.22);
+    } else {
+      selectedMaterial.roughness = Math.max(selectedMaterial.roughness ?? 0, 0.85);
+      selectedMaterial.metalness = 0;
+      selectedMaterial.envMapIntensity = 0.08;
+    }
 
     const previousMaterial = floorMesh.material;
     floorMesh.material = selectedMaterial;
